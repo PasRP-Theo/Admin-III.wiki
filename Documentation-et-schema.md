@@ -5,7 +5,7 @@ https://lucid.app/lucidchart/f29ac8c8-3a52-4421-b219-1b80aab62927/edit?viewport_
 
 ### Installation and discovery of the Proxmox hypervisor
 
-**Étudiants :** *[Theo, Barish, Liam, Edward]*
+**Étudiants :** Theo, Barish, Liam, Edward
 
 
 
