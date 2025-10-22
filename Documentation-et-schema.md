@@ -44,7 +44,7 @@ https://lucid.app/lucidchart/f29ac8c8-3a52-4421-b219-1b80aab62927/edit?viewport_
 1. Accéder à [https://hyp-01.lab.ephec-ti.be/](https://hyp-01.lab.ephec-ti.be) avec les identifiants :
 
    * **Utilisateur :** `stuXX`
-   * **Mot de passe :** `Test1234!` (à modifier immédiatement)
+   * **Mot de passe :** `Test1234!`
 2. Démarrer la VM `fwnsXX01`.
 3. Identifier les adresses MAC pour repérer les interfaces (stuWan, stuMgm, stuVmNet).
 4. Installer pfSense CE :
