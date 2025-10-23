@@ -23,11 +23,11 @@ coming soon
 
 | Interface / VM        | Role             | IP Address       | VLAN / Network | Gateway        | DNS           |
 | ---------------------- | ---------------- | ---------------- | --------------- | --------------- | -------------- |
-| pfSense WAN            | Internet access  | 172.31.90.XX/24  | stuWan          | 172.31.90.254   | 172.31.90.254  |
-| pfSense LAN (MGM)      | Management       | 172.31.80.2XX/24 | stuMgm          | -               | -              |
-| pfSense OPT1 (VMNet)   | VM network       | 10.XX.0.254/24   | VLAN GID0       | -               | -              |
-| Proxmox VE             | Hypervisor       | 172.31.80.XX/24  | stuMgm          | 172.31.80.254   | 172.31.80.254  |
-| VLAN GID0              | VM subnet        | 10.XX.0.0/24     | VLAN GID0       | 10.XX.0.254     | 8.8.8.8        |
+| pfSense WAN            | Internet access  | 172.31.90.16/24  | stuWan          | 172.31.90.254   | 172.31.90.254  |
+| pfSense LAN (MGM)      | Management       | 172.31.80.216/24 | stuMgm          | -               | -              |
+| pfSense OPT1 (VMNet)   | VM network       | 10.2.0.254/24   | VLAN GID0       | -               | -              |
+| Proxmox VE             | Hypervisor       | 172.31.80.216/24  | stuMgm          | 172.31.80.254   | 172.31.80.254  |
+| VLAN GID0              | VM subnet        | 10.2.0.0/24     | VLAN GID0       | 10.2.0.254     | 8.8.8.8        |
 
 ---
 
@@ -41,12 +41,12 @@ coming soon
 2. Start the VM `fwns1601`.
 3. Identify MAC addresses to match interfaces (`stuWan`, `stuMgm`, `stuVmNet`).
 4. Download and install **pfSense CE** with the following configuration:
-   - **WAN →** interface linked to **stuWan**: `172.31.90.16/24`
-   - **LAN →** interface linked to **stuMgm**: `172.31.80.216/24`
-   - **OPT1 →** interface linked to **stuVmNet**
+   - **WAN →** interface linked to stuWan: `172.31.90.16/24`
+   - **LAN →** interface linked to stuMgm: `172.31.80.216/24`
+   - **OPT1 →** interface linked to stuVmNet
    - **Gateway and DNS:** `172.31.90.254`
 5. Once installation is complete:
-   - Rename **LAN → MGM** and **OPT1 → VMNet**
+   - Rename LAN → MGM and OPT1 → VMNet
    - Disable DHCP on all interfaces
 
 ---
@@ -57,27 +57,26 @@ coming soon
    - **Tag:** `GID0`
    - **Parent interface:** `VMNet`
 2. Enable the corresponding interface (OPT2):
-   - **IP address:** `10.XX.0.254/24`
-3. Under **Firewall → Rules**, add an *allow any/any* rule on the VLAN interface.
+   - **IP address:** `10.2.0.254/24`
+3. Under **Firewall → Rules**, add an allow any/any rule on the VLAN interface.
 4. Under **Services → DHCP Server**, enable DHCP on OPT2:
-   - **Range:** `10.XX.0.100 → 10.XX.0.200`
+   - **Range:** `10.2.0.100 → 10.2.0.200`
 5. Verify connectivity:
    - Ping `www.google.com` from Proxmox (internet connectivity)
-   - Access pfSense GUI from the Jump Server via `172.31.80.2XX`
+   - Access pfSense GUI from the Jump Server via `172.31.80.200`
 
 ---
 
 ### Step 3 – Installing Proxmox VE
 
 1. From the portal, start the VM `hyp4163`.
-2. Install **Proxmox VE** with the graphical installer:
+2. Install Proxmox VE with the graphical installer:
    - **Disk:** 8 GB  
-   - **IP address:** `172.31.80.XX/24`  
+   - **IP address:** `172.31.80.2/24`  
    - **Gateway/DNS:** `172.31.80.254`  
    - **FQDN:** `hypXX01.lab.ephec-ti.be`
-3. Ignore the low disk space warning.
-4. Connect to the Proxmox GUI:  
-   `https://172.31.80.XX:8006`
+3. Connect to the Proxmox GUI:  
+   `https://172.31.80.2:8006`
 
 ---
 
@@ -85,10 +84,10 @@ coming soon
 
 1. Create a **Linux Bridge** named `vmnets`:
    - No IP address
-   - VLAN aware: **enabled**
+   - VLAN aware: enabled
    - Linked interface: `stuVmNet`
 2. Apply the changes.
-3. Create a **ZFS volume** in RAID 1 (mirror) using the two disks.
+3. Create a ZFS volume in RAID 1 (mirror) using the two disks.
 4. Download a Debian NetInstall ISO:  
    [https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso](https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso)
 
@@ -97,10 +96,10 @@ coming soon
 ### Step 5 – VLAN Connectivity Verification
 
 1. Create a VLAN interface in Proxmox:
-   - **Name:** `vmnets.GID0`
-   - **IP address:** `10.XX.0.253/24`
+   - **Name:** `vmnets.20`
+   - **IP address:** `10.2.0.253/24`
 2. Test connectivity:
-   - `ping 10.XX.0.254` (pfSense)
+   - `ping 10.2.0.254` (pfSense)
    - If successful → VLAN operational.
 
 ---
@@ -109,19 +108,17 @@ coming soon
 
 1. Create a new virtual machine:
    - **ISO:** Debian NetInstall (downloaded previously)
-   - **Disk:** 8 GB, **VirtIO** type
-   - **Network:** `vmnets`, **VLAN tag = GID0**
+   - **Disk:** 8 GB, VirtIO type
+   - **Network:** `vmnets`, VLAN tag = 20
 2. Install Debian normally.
 3. Verify:
-   - The VM receives an IP via DHCP (`10.XX.0.X`)
    - Internet access works (`ping 8.8.8.8`)
-   - Web access via browser is functional
 
 ---
 
 ## 4. Final Validation
 
 - pfSense installed and configured (3 functional interfaces)  
-- VLAN GID0 operational  
+- VLAN 20 operational  
 - Proxmox VE accessible through GUI  
 - First Debian VM deployed and connected to the Internet
