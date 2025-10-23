@@ -38,7 +38,7 @@ coming soon
 1. Go to [https://hyp-01.lab.ephec-ti.be/](https://hyp-01.lab.ephec-ti.be) using:
    - **Username:** `stu16`
    - **Password:** `Test1234!`
-2. Start the VM `fwnsXX01`.
+2. Start the VM `fwns1601`.
 3. Identify MAC addresses to match interfaces (`stuWan`, `stuMgm`, `stuVmNet`).
 4. Download and install **pfSense CE** with the following configuration:
    - **WAN →** interface linked to **stuWan**: `172.31.90.16/24`
