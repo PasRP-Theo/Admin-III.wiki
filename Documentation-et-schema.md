@@ -69,7 +69,7 @@ coming soon
 
 ### Step 3 – Installing Proxmox VE
 
-1. From the portal, start the VM `hypXX01`.
+1. From the portal, start the VM `hyp4163`.
 2. Install **Proxmox VE** with the graphical installer:
    - **Disk:** 8 GB  
    - **IP address:** `172.31.80.XX/24`  
