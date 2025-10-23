@@ -43,14 +43,14 @@ https://lucid.app/lucidchart/f29ac8c8-3a52-4421-b219-1b80aab62927/edit?viewport_
 
 1. Accéder à [https://hyp-01.lab.ephec-ti.be/](https://hyp-01.lab.ephec-ti.be) avec les identifiants :
 
-   * **Utilisateur :** `stuXX`
+   * **Utilisateur :** `stu16`
    * **Mot de passe :** `Test1234!`
 2. Démarrer la VM `fwnsXX01`.
 3. Identifier les adresses MAC pour repérer les interfaces (stuWan, stuMgm, stuVmNet).
 4. Installer pfSense CE :
 
-   * WAN → interface reliée à **stuWan** : `172.31.90.XX/24`
-   * LAN → interface reliée à **stuMgm** : `172.31.80.2XX/24`
+   * WAN → interface reliée à **stuWan** : `172.31.90.16/24`
+   * LAN → interface reliée à **stuMgm** : `172.31.80.216/24`
    * OPT1 → interface reliée à **stuVmNet**
    * Passerelle et DNS : `172.31.90.254`
 5. Une fois l’installation terminée :
