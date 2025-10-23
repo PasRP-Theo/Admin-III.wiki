@@ -2,7 +2,7 @@
 
 ### Installation and Discovery of the Proxmox Hypervisor
 
-**Students:** Theo Mertens, Barish Ozelik, Liam Gérard, Edward Gay
+**Students:** Theo Mertens, Barish Oczelik, Liam Gérard, Edward Gay
 
 ---
 
