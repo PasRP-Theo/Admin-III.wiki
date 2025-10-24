@@ -87,6 +87,8 @@ VM: Virtual machines deployed on the hypervisor and connected to the stuVmNet ne
 ### Step 3 – Installing Proxmox VE
 
 1. From the portal, start the VM `hyp4163`.
+<img width="500" height="250" alt="explication" src="https://github.com/user-attachments/assets/22f32705-dfde-42bc-aaa2-162b8298fa6d" />
+
 2. Install Proxmox VE with the graphical installer:
    - **Disk:** 8 GB  
    - **IP address:** `172.31.80.2/24`  
