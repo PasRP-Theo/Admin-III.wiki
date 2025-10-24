@@ -95,7 +95,7 @@ VM: Virtual machines deployed on the hypervisor and connected to the stuVmNet ne
    - **Gateway/DNS:** `172.31.80.254`  
    - **FQDN:** `hypXX01.lab.ephec-ti.be`
 3. Connect to the Proxmox GUI:  
-   `https://172.31.80.2:8006`
+   `https://172.31.80.216:8006`
 
 ---
 
