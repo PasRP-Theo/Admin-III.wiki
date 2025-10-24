@@ -1,8 +1,11 @@
 # Network Administration – Lab 1
 
+
+
 ### Installation and Discovery of the Proxmox Hypervisor
 
 **Students:** Theo Mertens, Barish Oczelik, Liam Gérard, Edward Gay
+using ai for markdown formatting
 
 ---
 
