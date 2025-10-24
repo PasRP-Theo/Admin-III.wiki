@@ -22,6 +22,8 @@ This practical exercise serves as the foundation for gradually building a comple
 
 <img width="904" height="632" alt="image" src="https://github.com/user-attachments/assets/01cbd425-aaea-46d2-9436-cb4f93d20aab" />
 
+
+
 ### Addressing Plan
 
 | Interface / VM        | Role             | IP Address       | VLAN / Network | Gateway        | DNS           |
