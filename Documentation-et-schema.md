@@ -66,7 +66,9 @@ coming soon
    - **Range:** `10.2.0.100 → 10.2.0.200`
 5. Verify connectivity:
    - Ping `www.google.com` from Proxmox (internet connectivity)
-   - Access pfSense GUI from the Jump Server via `172.31.80.200`
+   - Access pfSense GUI from the Jump Server via `172.31.80.216`
+<img width="517" height="295" alt="image" src="https://github.com/user-attachments/assets/ac2023de-8f4a-4c01-b5f6-d28a5e6af11e" />
+
 
 ---
 
