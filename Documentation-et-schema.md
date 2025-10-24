@@ -40,9 +40,9 @@ VM: Virtual machines deployed on the hypervisor and connected to the stuVmNet ne
 | ---------------------- | ---------------- | ---------------- | --------------- | --------------- | -------------- |
 | pfSense WAN            | Internet access  | 172.31.90.16/24  | stuWan          | 172.31.90.254   | 172.31.90.254  |
 | pfSense LAN (MGM)      | Management       | 172.31.80.216/24 | stuMgm          | -               | -              |
-| pfSense OPT1 (VMNet)   | VM network       | 10.2.0.254/24   | VLAN GID0       | -               | -              |
+| pfSense OPT1 (VMNet)   | VM network       | 10.2.0.254/24   | VLAN GID16      | -               | -              |
 | Proxmox VE             | Hypervisor       | 172.31.80.216/24  | stuMgm          | 172.31.80.254   | 172.31.80.254  |
-| VLAN GID0              | VM subnet        | 10.2.0.0/24     | VLAN GID0       | 10.2.0.254     | 8.8.8.8        |
+| VLAN GID16              | VM subnet        | 10.2.0.0/24     | VLAN GID16       | 10.2.0.254     | 8.8.8.8        |
 
 ---
 
@@ -69,7 +69,7 @@ VM: Virtual machines deployed on the hypervisor and connected to the stuVmNet ne
 ### Step 2 – Network Configuration and VLAN Setup on pfSense
 
 1. Create a new **VLAN interface**:
-   - **Tag:** `GID0`
+   - **Tag:** `GID16`
    - **Parent interface:** `VMNet`
 2. Enable the corresponding interface (OPT2):
    - **IP address:** `10.2.0.254/24`
