@@ -1,99 +1,100 @@
-## Groupe
-- Liam Gérard
-- Théo Mertens
-- Edward Gay
-- Barish Oczelik
+## Group
+- Liam Gérard  
+- Théo Mertens  
+- Edward Gay  
+- Barish Oczelik  
 
-Utilisation de l'IA pour la mise en forme du wiki et la traduction.
+Use of AI for formatting the wiki and translation.
 
-## Introduction et Périmètre
+## Introduction and Scope
 
-Ce manuel détaille l'architecture mise en place ainsi que les méthodes d'administration pour :
-- Un cluster Proxmox composé de deux nœuds
-- Une séparation réseau pour l'administration, les migrations de VMs et l'accès au stockage SAN
-- Un pare-feu pfSense assurant la protection du réseau des machines virtuelles
-- Un bastion d'accès depuis le réseau de gestion
+This manual details the architecture implemented as well as the administrative methods for:
 
-## Architecture Réseau
+- A Proxmox cluster composed of two nodes
+- Network separation for administration, VM migrations, and SAN storage access
+- A pfSense firewall ensuring protection of the virtual machine network
+- A bastion host providing access from the management network
 
-### Vue d'ensemble
+## Network Architecture
 
-L'infrastructure repose sur deux hyperviseurs Proxmox (hyps4163 et hyps4162) organisés en cluster. Quatre segments réseau distincts ont été configurés :
+### Overview
 
-- **StuMgm** : réseau dédié à l'administration et la gestion
-- **StuMig** : canal optimisé pour les migrations à chaud et le trafic inter-cluster
-- **StuSAN** : backbone de stockage pour les disques virtuels
-- **VMStuNet** : réseau des VMs, sécurisé par pfSense
+The infrastructure is based on two Proxmox hypervisors (hyps4163 and hyps4162) organized in a cluster. Four distinct network segments have been configured:
 
-Le pare-feu pfSense assure la segmentation et l'application des politiques de sécurité. L'accès administratif s'effectue via un serveur bastion situé sur le réseau de gestion.
+- **StuMgm**: dedicated management and administration network  
+- **StuMig**: optimized channel for live migrations and inter-cluster traffic  
+- **StuSAN**: storage backbone for virtual disk access  
+- **VMStuNet**: virtual machine network, secured through pfSense  
 
-## Plan d'adressage IP
+The pfSense firewall ensures segmentation and enforcement of security policies. Administrative access is performed via a bastion server located in the management network.
 
-### Réseau StuMgm (Gestion)
+## IP Addressing Plan
 
-| Équipement | Adresse IP |
-|-----------|------------|
-| hyps4163 | 172.31.80.21 |
-| hyps4162  | 172.31.80.121 |
-| hyps4163 | 172.31.80.221 |
-| jmps0001  | 172.31.80.151 |
+### StuMgm Network (Management)
 
-### Réseau StuMig (Migration)
+| Device    | IP Address      |
+|----------|-----------------|
+| hyps4163 | 172.31.80.21    |
+| hyps4162 | 172.31.80.121   |
+| hyps4163 | 172.31.80.221   |
+| jmps0001 | 172.31.80.151   |
 
-| Équipement | Adresse IP |
-|-----------|------------|
-| hyps4163 | 10.250.1.21 |
-| hyps4162  | 10.250.1.121 |
+### StuMig Network (Migration)
 
-### Réseau VMStuNet (VMs)
+| Device    | IP Address     |
+|----------|----------------|
+| hyps4163 | 10.250.1.21    |
+| hyps4162 | 10.250.1.121   |
 
-| Équipement | Adresse IP |
-|-----------|------------|
-| zucchini  | DHCP |
-| mango     | DHCP |
+### VMStuNet Network (VMs)
 
-### Réseau StuSAN (Stockage)
+| Device   | IP Assignment |
+|----------|--------------|
+| zucchini | DHCP         |
+| mango    | DHCP         |
 
-| Équipement | Adresse IP |
-|-----------|------------|
-| hyps4163 | 10.250.0.21 |
-| hyps4162  | 10.250.0.121 |
-| SAN       | 10.250.0.205 |
+### StuSAN Network (Storage)
 
-## Définition des rôles
+| Device    | IP Address      |
+|----------|-----------------|
+| hyps4163 | 10.250.0.21     |
+| hyps4162 | 10.250.0.121    |
+| SAN      | 10.250.0.205    |
 
-- **hyps4163 & hyps4162  ** : Nœuds Proxmox VE formant le cluster
-- **fwns4163** : Pare-feu pfSense protégeant le réseau des VMs
-- **jmps0001** : Serveur bastion permettant l'accès administratif sécurisé
-- **zucchini & mango** : Machines virtuelles de test
+## Role Definitions
 
-## Procédures d'administration
+- **hyps4163 & hyps4162**: Proxmox VE nodes forming the cluster  
+- **fwns4163**: pfSense firewall securing the VM network  
+- **jmps0001**: Bastion server providing secure administrative access  
+- **zucchini & mango**: Test virtual machines  
 
-### Configuration du cluster Proxmox
+## Administration Procedures
 
-1. Aller dans `Datacenter > Cluster > Create cluster`
-2. Copier les informations de configuration générées
-3. Se connecter au second hyperviseur
-4. Rejoindre le cluster avec les informations copiées
+### Proxmox Cluster Configuration
 
-### Configuration du réseau de migration
+1. Go to `Datacenter > Cluster > Create cluster`
+2. Copy the generated configuration information
+3. Connect to the second hypervisor
+4. Join the cluster using the copied configuration details
 
-1. `Datacenter > Options > Migration Settings`
-2. Type : `Secure`
-3. Réseau : `10.250.1.0/24`
-4. Vérifier les adresses IP de `vmbr1` sur chaque nœud
+### Migration Network Configuration
 
-### Intégration du stockage SAN
+1. Navigate to `Datacenter > Options > Migration Settings`
+2. Type: `Secure`
+3. Network: `10.250.1.0/24`
+4. Verify the `vmbr1` IP addresses on each node
 
-#### Ajout de la cible iSCSI
+### SAN Storage Integration
+
+#### Adding the iSCSI Target
 
 1. `Datacenter > Storage > Add > iSCSI`
-2. Portail : `10.250.0.205`
-3. Activer pour les deux nœuds
+2. Portal: `10.250.0.205`
+3. Enable for both nodes
 
-#### Configuration du volume LVM
+#### Configuring the LVM Volume
 
 1. `Datacenter > Storage > Add > LVM`
-2. Sélectionner le groupe de volumes iSCSI détecté
-3. Nommer le pool : `vmdata`
-4. Contenu autorisé : `Disk image`, `Container`
+2. Select the detected iSCSI volume group
+3. Name the pool: `vmdata`
+4. Allowed content: `Disk image`, `Container`
