@@ -6,6 +6,8 @@
 <li>Théo Mertens</li>
 <li>Edward gay</li>
 <li>Barish oczelik</li>
+
+Utilisation de l'ia pour la mise en forme du wiki et la traduction
 </ul>
 <hr>
 <h2>1. État actuel de l'infrastructure</h2>
