@@ -9,8 +9,6 @@
 <li>Edward gay</li>
 <li>Barish oczelik</li>
 </ul>
-<p><strong>Date :</strong> [Date]<br>
-<strong>Groupe :</strong> [GID]</p>
 <hr>
 <h2>1. État actuel de l'infrastructure</h2>
 <h3>1.1 Schéma réseau</h3>
