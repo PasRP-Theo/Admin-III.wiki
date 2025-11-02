@@ -1,14 +1,13 @@
 <html>
 <body>
-<p><strong>Groupe:</strong></p>
+<h2>Groupe</h2>
 <ul>
 <li>Liam Gérard</li>
 <li>Théo Mertens</li>
-<li>Edward gay</li>
-<li>Barish oczelik</li>
-
-Utilisation de l'ia pour la mise en forme du wiki et la traduction
+<li>Edward Gay</li>
+<li>Barish Oczelik</li>
 </ul>
+<p><em>Utilisation de l'IA pour la mise en forme du wiki et la traduction</em></p>
 <hr>
 <h2>1. État actuel de l'infrastructure</h2>
 <h3>1.1 Schéma réseau</h3>
