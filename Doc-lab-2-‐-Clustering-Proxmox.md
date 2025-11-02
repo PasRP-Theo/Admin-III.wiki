@@ -18,7 +18,7 @@ Ce manuel détaille l'architecture mise en place ainsi que les méthodes d'admin
 
 ### Vue d'ensemble
 
-L'infrastructure repose sur deux hyperviseurs Proxmox (hyps2101 et hyps2102) organisés en cluster. Quatre segments réseau distincts ont été configurés :
+L'infrastructure repose sur deux hyperviseurs Proxmox (hyps4163 et hyps4162) organisés en cluster. Quatre segments réseau distincts ont été configurés :
 
 - **StuMgm** : réseau dédié à l'administration et la gestion
 - **StuMig** : canal optimisé pour les migrations à chaud et le trafic inter-cluster
