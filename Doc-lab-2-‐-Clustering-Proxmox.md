@@ -1,7 +1,6 @@
 <html>
 <body>
-<h2>Informations du groupe</h2>
-<p><strong>Participants :</strong></p>
+<p><strong>Groupe:</strong></p>
 <ul>
 <li>Liam Gérard</li>
 <li>Théo Mertens</li>
