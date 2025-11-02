@@ -36,8 +36,8 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 
 | Device    | IP Address      |
 |----------|-----------------|
-| hyps4163 | 172.31.80.21    |
-| hyps4162 | 172.31.80.121   |
+| hyps4161 | 172.31.80.16    |
+| hyps4162 | 172.31.80.116  |
 | hyps4163 | 172.31.80.221   |
 | jmps0001 | 172.31.80.151   |
 
