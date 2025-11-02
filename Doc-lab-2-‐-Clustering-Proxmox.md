@@ -4,8 +4,10 @@
 <h2>Informations du groupe</h2>
 <p><strong>Participants :</strong></p>
 <ul>
-<li>[Nom Étudiant 1]</li>
-<li>[Nom Étudiant 2]</li>
+<li>Liam Gérard</li>
+<li>Théo Mertens</li>
+<li>Edward gay</li>
+<li>Barish oczelik</li>
 </ul>
 <p><strong>Date :</strong> [Date]<br>
 <strong>Groupe :</strong> [GID]</p>
