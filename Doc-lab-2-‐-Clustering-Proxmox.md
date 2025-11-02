@@ -33,17 +33,17 @@ Le pare-feu pfSense assure la segmentation et l'application des politiques de s�
 
 | Équipement | Adresse IP |
 |-----------|------------|
-| hyps2101  | 172.31.80.21 |
-| hyps2102  | 172.31.80.121 |
-| fwns2101  | 172.31.80.221 |
+| hyps4163 | 172.31.80.21 |
+| hyps4162  | 172.31.80.121 |
+| hyps4163 | 172.31.80.221 |
 | jmps0001  | 172.31.80.151 |
 
 ### Réseau StuMig (Migration)
 
 | Équipement | Adresse IP |
 |-----------|------------|
-| hyps2101  | 10.250.1.21 |
-| hyps2102  | 10.250.1.121 |
+| hyps4163 | 10.250.1.21 |
+| hyps4162  | 10.250.1.121 |
 
 ### Réseau VMStuNet (VMs)
 
@@ -56,14 +56,14 @@ Le pare-feu pfSense assure la segmentation et l'application des politiques de s�
 
 | Équipement | Adresse IP |
 |-----------|------------|
-| hyps2101  | 10.250.0.21 |
-| hyps2102  | 10.250.0.121 |
+| hyps4163 | 10.250.0.21 |
+| hyps4162  | 10.250.0.121 |
 | SAN       | 10.250.0.205 |
 
 ## Définition des rôles
 
-- **hyps2101 & hyps2102** : Nœuds Proxmox VE formant le cluster
-- **fwns2101** : Pare-feu pfSense protégeant le réseau des VMs
+- **hyps4163 & hyps4162  ** : Nœuds Proxmox VE formant le cluster
+- **fwns4163** : Pare-feu pfSense protégeant le réseau des VMs
 - **jmps0001** : Serveur bastion permettant l'accès administratif sécurisé
 - **zucchini & mango** : Machines virtuelles de test
 
