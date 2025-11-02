@@ -1,6 +1,5 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Lab 2 - Proxmox Clustering et SAN iSCSI</h1>
 <h2>Informations du groupe</h2>
 <p><strong>Participants :</strong></p>
 <ul>
