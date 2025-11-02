@@ -6,8 +6,6 @@
 
 Utilisation de l'IA pour la mise en forme du wiki et la traduction.
 
-# Documentation Technique - Infrastructure Proxmox VE
-
 ## Introduction et Périmètre
 
 Ce manuel détaille l'architecture mise en place ainsi que les méthodes d'administration pour :
