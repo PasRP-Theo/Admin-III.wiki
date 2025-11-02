@@ -16,6 +16,8 @@ This manual details the architecture implemented as well as the administrative m
 - A bastion host providing access from the management network
 
 ## Network Architecture
+<img width="1130" height="673" alt="image" src="https://github.com/user-attachments/assets/68c54f5d-1ce8-4a7d-b573-cbf849927ec7" />
+
 
 ### Overview
 
