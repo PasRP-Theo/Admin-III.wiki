@@ -38,22 +38,22 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 |----------|-----------------|
 | hyps4161 | 172.31.80.16    |
 | hyps4162 | 172.31.80.116  |
-| hyps4163 | 172.31.80.221   |
+| hyps4163 | 172.31.80.216   |
 | jmps0001 | 172.31.80.151   |
 
 ### StuMig Network (Migration)
 
 | Device    | IP Address     |
 |----------|----------------|
-| hyps4163 | 10.250.1.21    |
-| hyps4162 | 10.250.1.121   |
+| hyps4163 | 10.250.1.16    |
+| hyps4162 | 10.250.1.116   |
 
 ### StuSAN Network (Storage)
 
 | Device    | IP Address      |
 |----------|-----------------|
-| hyps4163 | 10.250.0.21     |
-| hyps4162 | 10.250.0.121    |
+| hyps4163 | 10.250.0.16     |
+| hyps4162 | 10.250.0.116    |
 | SAN      | 10.250.0.205    |
 
 ## Role Definitions
