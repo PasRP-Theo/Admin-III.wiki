@@ -48,13 +48,6 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 | hyps4163 | 10.250.1.21    |
 | hyps4162 | 10.250.1.121   |
 
-### VMStuNet Network (VMs)
-
-| Device   | IP Assignment |
-|----------|--------------|
-| zucchini | DHCP         |
-| mango    | DHCP         |
-
 ### StuSAN Network (Storage)
 
 | Device    | IP Address      |
