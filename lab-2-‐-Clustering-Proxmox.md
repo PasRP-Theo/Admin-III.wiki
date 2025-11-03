@@ -39,7 +39,7 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 | hyps4161 | 172.31.80.16    |
 | hyps4162 | 172.31.80.116  |
 | hyps4163 | 172.31.80.216   |
-| jmps0001 | 172.31.80.151   |
+| jmps0001 | 172.31.80.116   |
 
 ### StuMig Network (Migration)
 
@@ -76,7 +76,7 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 
 1. Navigate to `Datacenter > Options > Migration Settings`
 2. Type: `Secure`
-3. Network: `10.250.1.0/24`
+3. Network: `10.250.1.16/24`
 4. Verify the `vmbr1` IP addresses on each node
 
 ### SAN Storage Integration
@@ -84,7 +84,7 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 #### Adding the iSCSI Target
 
 1. `Datacenter > Storage > Add > iSCSI`
-2. Portal: `10.250.0.205`
+2. Portal: `10.250.0.216`
 3. Enable for both nodes
 
 #### Configuring the LVM Volume
