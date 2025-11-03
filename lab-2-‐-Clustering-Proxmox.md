@@ -93,3 +93,5 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 2. Select the detected iSCSI volume group
 3. Name the pool: `vmdata`
 4. Allowed content: `Disk image`, `Container`
+
+#### Validation Proxmox Cluster
