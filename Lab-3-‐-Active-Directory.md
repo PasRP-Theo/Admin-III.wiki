@@ -246,5 +246,3 @@ A **Group Policy Object (GPO)** is a set of rules applied automatically to users
 * DC static IP: `10.21.0.101`
 * Server and client on **separate subnets**
 * Virtio drivers installed
-
----
