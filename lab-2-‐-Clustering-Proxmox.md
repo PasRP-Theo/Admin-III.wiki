@@ -109,7 +109,6 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 
 #### Validation Proxmox Cluster
 
-Migrate one of your two machines to the new hyperviso : Right-click > Migrate
-o ! Choose the new LVM as your destination storage space!
+Pour valider notre cluster Proxmox avec SAN, nous avons vérifié la connectivité réseau entre les hyperviseurs, puis nous avons migré une VM d’un hyperviseur à l’autre vers le stockage partagé LVM (vmdata). La VM a continué à fonctionner normalement, ce qui confirme que le cluster, le SAN et les Linux bridges sont correctement configurés et que la migration live est opérationnelle.
 
 <img alt="image" src="https://github.com/user-attachments/assets/9bed8e3d-a37a-476f-a6be-3ac49e5f8cb9" />
