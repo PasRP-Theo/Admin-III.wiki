@@ -87,7 +87,7 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 2. Portal: `10.250.0.204`
 3. Enable for both nodes
 
-<img width="1741" height="640" alt="image" src="https://github.com/user-attachments/assets/a23a9356-84d3-436f-9e1c-c8bf16e6f7e0" />
+<img alt="image" src="https://github.com/user-attachments/assets/a23a9356-84d3-436f-9e1c-c8bf16e6f7e0" />
 
 
 #### Configuring the LVM Volume
@@ -97,11 +97,11 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 3. Name the pool: `vmdata`
 4. Allowed content: `Disk image`, `Container`
 
-<img width="1741" height="640" alt="image" src="https://github.com/user-attachments/assets/bfbcf2a7-68d3-44b6-ab49-d646a9a2443c" />
+<img alt="image" src="https://github.com/user-attachments/assets/bfbcf2a7-68d3-44b6-ab49-d646a9a2443c" />
 
 #### Validation Proxmox Cluster
 
 Migrate one of your two machines to the new hyperviso : Right-click > Migrate
 o ! Choose the new LVM as your destination storage space!
 
-<img width="1327" height="734" alt="image" src="https://github.com/user-attachments/assets/9bed8e3d-a37a-476f-a6be-3ac49e5f8cb9" />
+<img alt="image" src="https://github.com/user-attachments/assets/9bed8e3d-a37a-476f-a6be-3ac49e5f8cb9" />
