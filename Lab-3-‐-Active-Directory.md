@@ -7,7 +7,7 @@
 * Edward Gay
 * Barish Oczelik
 
-*Use of AI for formatting the wiki and translation.*
+Use of AI for formatting the wiki and translation.
 
 ---
 
