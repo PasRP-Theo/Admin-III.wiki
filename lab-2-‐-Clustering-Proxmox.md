@@ -100,3 +100,8 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 <img width="1741" height="640" alt="image" src="https://github.com/user-attachments/assets/bfbcf2a7-68d3-44b6-ab49-d646a9a2443c" />
 
 #### Validation Proxmox Cluster
+
+Migrate one of your two machines to the new hyperviso : Right-click > Migrate
+o ! Choose the new LVM as your destination storage space!
+
+<img width="1327" height="734" alt="image" src="https://github.com/user-attachments/assets/9bed8e3d-a37a-476f-a6be-3ac49e5f8cb9" />
