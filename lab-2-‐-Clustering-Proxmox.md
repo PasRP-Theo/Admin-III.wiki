@@ -64,6 +64,10 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 - **zucchini & mango**: Test virtual machines  
 
 ## Administration Procedures
+### Linux bridges on the hypervisor 1601
+
+<img width="1287" height="373" alt="image" src="https://github.com/user-attachments/assets/53dd7735-97de-4731-b11d-bebba6640275" />
+
 
 ### Proxmox Cluster Configuration
 
