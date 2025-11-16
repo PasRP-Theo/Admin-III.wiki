@@ -84,8 +84,11 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 #### Adding the iSCSI Target
 
 1. `Datacenter > Storage > Add > iSCSI`
-2. Portal: `10.250.0.216`
+2. Portal: `10.250.0.204`
 3. Enable for both nodes
+
+<img width="1741" height="640" alt="image" src="https://github.com/user-attachments/assets/a23a9356-84d3-436f-9e1c-c8bf16e6f7e0" />
+
 
 #### Configuring the LVM Volume
 
