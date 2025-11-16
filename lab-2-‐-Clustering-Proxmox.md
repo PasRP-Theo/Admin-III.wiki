@@ -68,6 +68,10 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 
 <img width="1287" height="373" alt="image" src="https://github.com/user-attachments/assets/53dd7735-97de-4731-b11d-bebba6640275" />
 
+### Linux bridge on the hypervisor 1602
+
+<img width="1287" height="373" alt="image" src="https://github.com/user-attachments/assets/fdfef9fe-2c12-48eb-9f9c-0617c44e9061" />
+
 
 ### Proxmox Cluster Configuration
 
