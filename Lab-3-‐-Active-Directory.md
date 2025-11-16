@@ -17,6 +17,8 @@ This third laboratory will allow you to explore the Active Directory service by 
 
 ---
 
+
+
 ## Prerequisites
 
 ### Storage Modification
@@ -47,6 +49,7 @@ For this lab, deploy **two virtual machines** with Windows Server 2025:
 
   * Driver ISO: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
 
+<img alt="Diagramme sans nom drawio" src="https://github.com/user-attachments/assets/bfe1bb3b-25d6-4439-8afb-941650f29811" />
 
 ---
 
