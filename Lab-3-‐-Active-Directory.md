@@ -47,7 +47,6 @@ For this lab, deploy **two virtual machines** with Windows Server 2025:
 
   * Driver ISO: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
 
-> **Note**: Read the Active Directory presentation document from Mr. Batugowski on Moodle.
 
 ---
 
