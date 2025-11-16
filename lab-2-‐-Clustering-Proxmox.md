@@ -97,4 +97,6 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 3. Name the pool: `vmdata`
 4. Allowed content: `Disk image`, `Container`
 
+<img width="1741" height="640" alt="image" src="https://github.com/user-attachments/assets/bfbcf2a7-68d3-44b6-ab49-d646a9a2443c" />
+
 #### Validation Proxmox Cluster
