@@ -17,7 +17,7 @@ This third laboratory will allow you to explore the Active Directory service by 
 
 ---
 
-<img width="1331" height="841" alt="Diagramme sans nom drawio" src="https://github.com/user-attachments/assets/9d2339aa-3747-4d8a-9b40-b82cae444f0a" />
+<img alt="Diagramme sans nom drawio" src="https://github.com/user-attachments/assets/9d2339aa-3747-4d8a-9b40-b82cae444f0a" />
 
 
 ## Prerequisites
