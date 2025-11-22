@@ -51,17 +51,17 @@ netdom query fsmo
 
 ## Schema Master
 
-### 🔧 Manipulations
+### Manipulations
 
 - Arrêter le DC détenant le Schema Master.
 - Tenter d'ajouter un attribut via ADSI Edit.
 
-### 🔍 Observations
+### Observations
 
 - Modification impossible.
 - Message d'erreur indiquant que le schéma est inaccessible.
 
-### 📌 Explication
+### Explication
 
 Le schéma AD est unique dans la forêt → seul le Schema Master peut le modifier.  
 Si ce DC est hors ligne, aucune modification du schéma n'est autorisée.
@@ -70,17 +70,17 @@ Si ce DC est hors ligne, aucune modification du schéma n'est autorisée.
 
 ## Domain Naming Master
 
-### 🔧 Manipulations
+### Manipulations
 
 - Arrêter le DC possédant le rôle.
 - Essayer d'ajouter un domaine via Active Directory Domains and Trusts.
 
-### 🔍 Observations
+### Observations
 
 - L'ajout du domaine échoue.
 - Message indiquant l'indisponibilité du Domain Naming Master.
 
-### 📌 Explication
+### Explication
 
 Ce rôle gère l'ajout et la suppression de domaines → la forêt ne peut pas évoluer sans lui.
 
@@ -88,17 +88,17 @@ Ce rôle gère l'ajout et la suppression de domaines → la forêt ne peut pas �
 
 ## RID Master
 
-### 🔧 Manipulations
+### Manipulations
 
 - Arrêter le DC RID Master.
 - Créer 10 nouveaux utilisateurs.
 
-### 🔍 Observations
+### Observations
 
 - Les premiers utilisateurs se créent (pool local).
 - Après épuisement du pool : échec de création + erreur SID/RID.
 
-### 📌 Explication
+### Explication
 
 Chaque DC doit demander un pool RID au RID Master.  
 Sans ce rôle, plus aucun nouvel objet ne peut être créé après épuisement du pool.
@@ -107,17 +107,17 @@ Sans ce rôle, plus aucun nouvel objet ne peut être créé après épuisement d
 
 ## PDC Emulator
 
-### 🔧 Manipulations
+### Manipulations
 
 - Arrêter le PDC Emulator.
 - Changer le mot de passe d'un utilisateur.
 
-### 🔍 Observations
+### Observations
 
 - Propagation lente voire impossible.
 - Problèmes d'authentification possibles.
 
-### 📌 Explication
+### Explication
 
 Le PDC Emulator gère :
 
@@ -131,18 +131,18 @@ Son absence perturbe significativement la sécurité du domaine.
 
 ## Infrastructure Master
 
-### 🔧 Manipulations
+### Manipulations
 
 - Arrêter l'Infrastructure Master.
 - Déplacer un utilisateur entre deux domaines.
 - Vérifier les références via ADSI Edit.
 
-### 🔍 Observations
+### Observations
 
 - Les références inter-domaines ne sont plus mises à jour.
 - Problèmes de cohérence dans les attributs.
 
-### 📌 Explication
+### Explication
 
 L'Infrastructure Master maintient les références inter-domaines.  
 Dans un environnement multi-domaines, son absence cause des incohérences.
@@ -153,7 +153,7 @@ Dans un environnement multi-domaines, son absence cause des incohérences.
 
 Deux méthodes permettent de transférer les rôles FSMO vers un autre DC.
 
-## 🖥️ Méthode GUI (MMC)
+## Méthode GUI (MMC)
 
 Selon le rôle :
 
@@ -169,7 +169,7 @@ Selon le rôle :
 - Active Directory Users and Computers.
 - Operations Master → Change.
 
-## 💻 Méthode PowerShell
+## Méthode PowerShell
 ```powershell
 Move-ADDirectoryServerOperationMasterRole -Identity "DC2" -OperationMasterRole SchemaMaster
 Move-ADDirectoryServerOperationMasterRole -Identity "DC2" -OperationMasterRole DomainNamingMaster
@@ -227,7 +227,3 @@ seize RID master
 seize PDC
 seize infrastructure master
 ```
-
-⚠️ **Ne jamais rallumer l'ancien DC après un "seize".**
-
----
