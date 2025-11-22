@@ -1,6 +1,16 @@
-Ce wiki documente les tests, observations et procédures liés aux rôles FSMO dans un environnement Active Directory réparti sur deux Domain Controllers.
+# Lab 4 - AD and FSMO
+
+## Group
+
+* Liam Gérard
+* Théo Mertens
+* Edward Gay
+* Barish Oczelik
+
+Use of AI for formatting the wiki and translation.
 
 ---
+
 # Introduction
 
 Ce wiki contient l'ensemble des observations effectuées lors du TP sur les rôles FSMO d'Active Directory.  
