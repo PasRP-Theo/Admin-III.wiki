@@ -1,25 +1,6 @@
 Ce wiki documente les tests, observations et procédures liés aux rôles FSMO dans un environnement Active Directory réparti sur deux Domain Controllers.
 
 ---
-
-# 📘 Table des matières
-- [Introduction](#introduction)
-- [1. Présentation des FSMO](#1-présentation-des-fsmo)
-- [2. Préparation du laboratoire](#2-préparation-du-laboratoire)
-- [3. Tests par rôle FSMO](#3-tests-par-rôle-fsmo)
-  - [Schema Master](#schema-master)
-  - [Domain Naming Master](#domain-naming-master)
-  - [RID Master](#rid-master)
-  - [PDC Emulator](#pdc-emulator)
-  - [Infrastructure Master](#infrastructure-master)
-- [4. Failover et transfert de rôles](#4-failover-et-transfert-de-rôles)
-- [5. Synthèse des impacts](#5-synthèse-des-impacts)
-- [6. Stratégies pour réduire les risques](#6-stratégies-pour-réduire-les-risques)
-- [7. Procédure de transfert FSMO](#7-procédure-de-transfert-fsmo)
-- [8. Conclusion](#8-conclusion)
-
----
-
 # Introduction
 
 Ce wiki contient l'ensemble des observations effectuées lors du TP sur les rôles FSMO d'Active Directory.  
