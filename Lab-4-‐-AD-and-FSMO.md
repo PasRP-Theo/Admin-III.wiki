@@ -221,12 +221,3 @@ seize infrastructure master
 ⚠️ **Ne jamais rallumer l'ancien DC après un "seize".**
 
 ---
-
-# 8. Conclusion
-
-Ce wiki fournit toute la documentation nécessaire pour :
-
-- comprendre les rôles FSMO,
-- tester leur perte,
-- observer l'impact réel en environnement AD,
-- savoir réaliser un transfert standard ou d'urgence.
