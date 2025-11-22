@@ -1,154 +1,251 @@
-## Introduction
-Ce laboratoire a pour objectif de comprendre le fonctionnement interne d’Active Directory, en particulier les **FSMO (Flexible Single Master Operation roles)**.  
-Chaque rôle FSMO est essentiel au bon fonctionnement du domaine ou de la forêt AD.  
-Dans cette série d’exercices, nous analyserons l’impact de l’arrêt du contrôleur de domaine détenant ces rôles.
+Ce wiki documente les tests, observations et procédures liés aux rôles FSMO dans un environnement Active Directory réparti sur deux Domain Controllers.
 
 ---
 
-# 1. LABORATOIRE
-
-## Prérequis
-Avant de commencer, il est recommandé de lire les articles suivants :
-- *What is a Domain Controller* – Malwarebytes  
-- *5 FSMO Roles in Active Directory* – Varonis  
-- *Active Directory FSMO Roles in Windows* – Microsoft  
-
-## Mise en place
-Pour réaliser ce TP, vous devez :
-- Déployer un **second contrôleur de domaine**.
-- Posséder **deux domaines différents dans la forêt**.
-- Pouvoir transférer ou tester la perte de rôles FSMO.
-
----
-
-# FSMO – Tests pratiques
+# 📘 Table des matières
+- [Introduction](#introduction)
+- [1. Présentation des FSMO](#1-présentation-des-fsmo)
+- [2. Préparation du laboratoire](#2-préparation-du-laboratoire)
+- [3. Tests par rôle FSMO](#3-tests-par-rôle-fsmo)
+  - [Schema Master](#schema-master)
+  - [Domain Naming Master](#domain-naming-master)
+  - [RID Master](#rid-master)
+  - [PDC Emulator](#pdc-emulator)
+  - [Infrastructure Master](#infrastructure-master)
+- [4. Failover et transfert de rôles](#4-failover-et-transfert-de-rôles)
+- [5. Synthèse des impacts](#5-synthèse-des-impacts)
+- [6. Stratégies pour réduire les risques](#6-stratégies-pour-réduire-les-risques)
+- [7. Procédure de transfert FSMO](#7-procédure-de-transfert-fsmo)
+- [8. Conclusion](#8-conclusion)
 
 ---
 
-## 1. Schema Master
+# Introduction
 
-### **Scénario**
-Le contrôleur de domaine détenant le rôle **Schema Master** est éteint.
-
-### **Actions**
-1. Éteindre le DC possédant le rôle Schema Master.  
-2. Ouvrir **ADSI Edit**.  
-3. Tenter d’ajouter un nouvel attribut au schéma.
-
-### **Observations**
-- L’ajout d’un attribut échoue.
-- Un message d’erreur indique que la modification du schéma n’est pas possible.
-
-### **Explication**
-Le schéma AD est **unique dans toute la forêt** et seule la machine détenant le rôle **Schema Master** peut être modifiée.  
-Si ce DC est indisponible, **aucune modification du schéma n’est autorisée**.
+Ce wiki contient l'ensemble des observations effectuées lors du TP sur les rôles FSMO d'Active Directory.  
+L'objectif est de comprendre le comportement d'un environnement AD en cas d'indisponibilité d'un rôle critique, et d'apprendre à transférer ou reprendre ces rôles.
 
 ---
 
-## 2. Domain Naming Master
+# 1. Présentation des FSMO
 
-### **Scénario**
-Le DC détenant le rôle **Domain Naming Master** est éteint.
+Active Directory repose sur 5 rôles FSMO :
 
-### **Actions**
-1. Arrêter le DC propriétaire du rôle.  
-2. Ouvrir **Active Directory Domains and Trusts**.  
-3. Tenter d’ajouter un nouveau domaine à la forêt.
+| Rôle | Portée | Description |
+|------|--------|-------------|
+| **Schema Master** | Forêt | Gère les modifications du schéma AD |
+| **Domain Naming Master** | Forêt | Gère l'ajout/retrait de domaines |
+| **RID Master** | Domaine | Attribue les pools RID aux DC |
+| **PDC Emulator** | Domaine | Authentification, mots de passe, Time Server |
+| **Infrastructure Master** | Domaine | Met à jour les références inter-domaines |
 
-### **Observations**
-- L’ajout d’un domaine échoue.
-- Un message d’erreur indique l’impossibilité de contacter le Domain Naming Master.
-
-### **Explication**
-Le Domain Naming Master est le seul capable d’ajouter ou supprimer :
-- des **domaines** dans la forêt,
-- des **application partitions**.
-
-Sans ce rôle, la structure de la forêt ne peut plus évoluer.
+Chaque rôle sera testé par simulation d'une panne comme demandé dans le TP.
 
 ---
 
-## 3. RID Master
+# 2. Préparation du laboratoire
 
-### **Scénario**
-Le DC détenant le rôle **RID Master** est éteint.
+Pour réaliser les exercices :
 
-### **Actions**
-1. Éteindre le contrôleur possédant le rôle.  
-2. Tenter de créer 10 nouveaux utilisateurs dans **Active Directory Users and Computers**.
-
-### **Observations**
-- La création d’utilisateurs peut échouer après un certain nombre.  
-- Message indiquant un problème d’obtention d’un nouveau pool RID.
-
-### **Explication**
-Chaque DC utilise un **pool de RID** pour générer les SID des objets.  
-Quand son pool est épuisé, il doit en demander un nouveau au RID Master.  
-Si le RID Master est indisponible :
-- les créations d’objets finissent par échouer.
+- Déployer un **second contrôleur de domaine (DC2)**.  
+- Créer **deux domaines** dans la forêt.  
+- Vérifier les rôles FSMO via :
+```powershell
+netdom query fsmo
+```
 
 ---
 
-## 4. PDC Emulator
+# 3. Tests par rôle FSMO
 
-### **Scénario**
-Le DC détenant le rôle **PDC Emulator** est éteint.
+## Schema Master
 
-### **Actions**
-1. Arrêter le DC possédant ce rôle.  
-2. Tenter de modifier le mot de passe d’un utilisateur.  
-3. Vérifier la propagation du changement.
+### 🔧 Manipulations
 
-### **Observations**
-- Le changement de mot de passe peut échouer ou ne pas être reconnu immédiatement.  
-- Certains clients peuvent indiquer des erreurs d’authentification.
+- Arrêter le DC détenant le Schema Master.
+- Tenter d'ajouter un attribut via ADSI Edit.
 
-### **Explication**
-Le rôle PDC Emulator est responsable de :
-- la synchronisation des mots de passe,
-- la gestion de l’authentification prioritaire,
-- la synchronisation du temps dans tout le domaine.
+### 🔍 Observations
 
-S’il est hors ligne : propagation lente ou erreurs d’authentification.
+- Modification impossible.
+- Message d'erreur indiquant que le schéma est inaccessible.
+
+### 📌 Explication
+
+Le schéma AD est unique dans la forêt → seul le Schema Master peut le modifier.  
+Si ce DC est hors ligne, aucune modification du schéma n'est autorisée.
 
 ---
 
-## 5. Infrastructure Master
+## Domain Naming Master
 
-### **Scénario**
-Le DC détenant le rôle **Infrastructure Master** est éteint.
+### 🔧 Manipulations
 
-### **Actions**
-1. Éteindre le DC possédant ce rôle.  
-2. Déplacer un utilisateur d’un domaine A vers un domaine B.  
-3. Vérifier les références croisées via **ADSI Edit**.
+- Arrêter le DC possédant le rôle.
+- Essayer d'ajouter un domaine via Active Directory Domains and Trusts.
 
-### **Observations**
-- Certaines références inter-domaines ne sont pas mises à jour immédiatement.  
-- Les attributs faisant référence à un objet déplacé peuvent être incorrects.
+### 🔍 Observations
 
-### **Explication**
-L’Infrastructure Master s'occupe de maintenir les **références inter-domaines**.  
-Si ce rôle est absent, la mise à jour de ces références ne se fait plus.
+- L'ajout du domaine échoue.
+- Message indiquant l'indisponibilité du Domain Naming Master.
+
+### 📌 Explication
+
+Ce rôle gère l'ajout et la suppression de domaines → la forêt ne peut pas évoluer sans lui.
 
 ---
 
-# Failover – Transfert de rôles FSMO
+## RID Master
 
-Ci-dessous, les étapes pour transférer des rôles FSMO vers un second contrôleur :
+### 🔧 Manipulations
 
-### Méthode 1 : GUI (MMC)
-1. Ouvrir la console correspondant au rôle :  
-   - **Schema Master** : Schema Admin MMC  
-   - **Domain Naming Master** : Domains and Trusts  
-   - **RID / PDC / Infrastructure** : Users and Computers  
-2. Clic droit → *Operations Masters*.  
-3. Cliquer sur **Change** pour transférer le rôle.
+- Arrêter le DC RID Master.
+- Créer 10 nouveaux utilisateurs.
 
-### Méthode 2 : PowerShell
+### 🔍 Observations
+
+- Les premiers utilisateurs se créent (pool local).
+- Après épuisement du pool : échec de création + erreur SID/RID.
+
+### 📌 Explication
+
+Chaque DC doit demander un pool RID au RID Master.  
+Sans ce rôle, plus aucun nouvel objet ne peut être créé après épuisement du pool.
+
+---
+
+## PDC Emulator
+
+### 🔧 Manipulations
+
+- Arrêter le PDC Emulator.
+- Changer le mot de passe d'un utilisateur.
+
+### 🔍 Observations
+
+- Propagation lente voire impossible.
+- Problèmes d'authentification possibles.
+
+### 📌 Explication
+
+Le PDC Emulator gère :
+
+- les mots de passe prioritaires,
+- la synchronisation horaire,
+- l'authentification NTLM.
+
+Son absence perturbe significativement la sécurité du domaine.
+
+---
+
+## Infrastructure Master
+
+### 🔧 Manipulations
+
+- Arrêter l'Infrastructure Master.
+- Déplacer un utilisateur entre deux domaines.
+- Vérifier les références via ADSI Edit.
+
+### 🔍 Observations
+
+- Les références inter-domaines ne sont plus mises à jour.
+- Problèmes de cohérence dans les attributs.
+
+### 📌 Explication
+
+L'Infrastructure Master maintient les références inter-domaines.  
+Dans un environnement multi-domaines, son absence cause des incohérences.
+
+---
+
+# 4. Failover et transfert de rôles
+
+Deux méthodes permettent de transférer les rôles FSMO vers un autre DC.
+
+## 🖥️ Méthode GUI (MMC)
+
+Selon le rôle :
+
+**Pour Schema Master :**
+- Ouvrir la console Schema Admin.
+- Operations Master → Change.
+
+**Pour Domain Naming Master :**
+- Active Directory Domains and Trusts.
+- Operations Master → Change.
+
+**Pour RID, PDC Emulator, Infrastructure :**
+- Active Directory Users and Computers.
+- Operations Master → Change.
+
+## 💻 Méthode PowerShell
 ```powershell
 Move-ADDirectoryServerOperationMasterRole -Identity "DC2" -OperationMasterRole SchemaMaster
 Move-ADDirectoryServerOperationMasterRole -Identity "DC2" -OperationMasterRole DomainNamingMaster
 Move-ADDirectoryServerOperationMasterRole -Identity "DC2" -OperationMasterRole RIDMaster
 Move-ADDirectoryServerOperationMasterRole -Identity "DC2" -OperationMasterRole PDCEmulator
 Move-ADDirectoryServerOperationMasterRole -Identity "DC2" -OperationMasterRole InfrastructureMaster
+```
+
+---
+
+# 5. Synthèse des impacts
+
+| Rôle FSMO | Impact en cas de panne |
+|-----------|------------------------|
+| Schema Master | Impossible de modifier le schéma AD |
+| Domain Naming Master | Ajout/suppression de domaines impossible |
+| RID Master | Création d'objets impossible après épuisement du pool RID |
+| PDC Emulator | Problèmes d'authentification et de mots de passe |
+| Infrastructure Master | Références inter-domaines incorrectes |
+
+---
+
+# 6. Stratégies pour réduire les risques
+
+- Avoir au moins 2 DC.
+- Répartir les rôles FSMO sur plusieurs machines.
+- Utiliser un système de monitoring (Zabbix, WAC, Nagios).
+- Effectuer des sauvegardes System State régulières.
+- Utiliser un PDC Emulator sur une machine hautement disponible.
+- Documenter une procédure complète de reprise FSMO.
+
+---
+
+# 7. Procédure de transfert FSMO
+
+## Vérifier l'emplacement des rôles
+```powershell
+netdom query fsmo
+```
+
+## Transfert normal (voir section PowerShell)
+
+Voir commandes PowerShell ci-dessus.
+
+## Reprise forcée (Seize) en cas de panne définitive
+```cmd
+ntdsutil
+roles
+connections
+connect to server DC2
+quit
+seize schema master
+seize naming master
+seize RID master
+seize PDC
+seize infrastructure master
+```
+
+⚠️ **Ne jamais rallumer l'ancien DC après un "seize".**
+
+---
+
+# 8. Conclusion
+
+Ce wiki fournit toute la documentation nécessaire pour :
+
+- comprendre les rôles FSMO,
+- tester leur perte,
+- observer l'impact réel en environnement AD,
+- savoir réaliser un transfert standard ou d'urgence.
