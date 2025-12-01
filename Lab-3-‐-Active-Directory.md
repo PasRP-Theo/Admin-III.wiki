@@ -3,9 +3,9 @@
 ## Group
 
 * Liam Gérard
+* Baris Ozcelik
 * Théo Mertens
 * Edward Gay
-* Barish Oczelik
 
 Use of AI for formatting the wiki and translation.
 
