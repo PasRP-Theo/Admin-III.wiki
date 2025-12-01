@@ -61,9 +61,12 @@ For this lab, deploy **two virtual machines** with Windows Server 2025:
 2. **Set the time zone**: Brussels
 3. **Configure a static IP**:
 
-   * IP: `10.21.0.101`
+   * IP: `10.16.0.10`
    * Subnet mask: according to plan
-   * DNS: `10.21.0.101` (self)
+   * DNS: `10.16.0.10` (self)
+
+<img width="459" height="597" alt="image" src="https://github.com/user-attachments/assets/644badef-8c15-46d8-ae68-60ad7e39e54b" />
+
 
 ### Role Installation
 
