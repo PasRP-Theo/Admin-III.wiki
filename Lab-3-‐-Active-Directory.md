@@ -79,6 +79,9 @@ Install these roles:
 * **DHCP Server**
 * **File Sharing**
 
+<img width="741" height="494" alt="image" src="https://github.com/user-attachments/assets/3f041490-3484-4db2-96d7-3492553881cd" />
+
+
 #### Procedure
 
 1. Open **Server Manager**
