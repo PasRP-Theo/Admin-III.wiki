@@ -163,6 +163,10 @@ Then:
 3. Move the client machine into the `computers` OU
 4. Log in using the domain user
 
+<img width="428" height="294" alt="Capture d’écran du 2025-12-02 00-34-13" src="https://github.com/user-attachments/assets/3345787f-1255-4c7e-bdf1-4c90d1fb14aa" />
+
+<img width="265" height="141" alt="Capture d’écran du 2025-12-02 00-34-24" src="https://github.com/user-attachments/assets/8064e3c9-46f2-48bd-b5b5-396c9324b899" />
+
 ---
 
 ## Domain Management with GPOs
