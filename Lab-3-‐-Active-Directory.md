@@ -109,8 +109,14 @@ Run in Command Prompt:
 
 ```
 dcdiag
+```
+
+```
 dcdiag /test:DNS
 ```
+
+<img width="656" height="493" alt="image" src="https://github.com/user-attachments/assets/27d1083c-f645-4b6a-869a-0ba4cede7c6c" />
+
 
 Explore DNS and DHCP consoles.
 
