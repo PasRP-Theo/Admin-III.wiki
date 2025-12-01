@@ -161,6 +161,12 @@ Create these OUs:
 Then:
 
 3. Move the client machine into the `computers` OU
+
+<img width="670" height="466" alt="image" src="https://github.com/user-attachments/assets/1f3f394d-cc53-438b-8f92-600a144cc559" />
+
+<img width="670" height="466" alt="image" src="https://github.com/user-attachments/assets/7cd97c62-c378-4698-bc5a-00f6f2796262" />
+
+
 4. Log in using the domain user
 
 <img width="428" height="294" alt="Capture d’écran du 2025-12-02 00-34-13" src="https://github.com/user-attachments/assets/3345787f-1255-4c7e-bdf1-4c90d1fb14aa" />
