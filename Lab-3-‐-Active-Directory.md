@@ -153,6 +153,9 @@ Create these OUs:
 ### Domain Join
 
 1. Set the **AD server as DNS** on the client
+
+<img width="463" height="600" alt="image" src="https://github.com/user-attachments/assets/34ab8575-719d-49e7-8221-66285d6023f8" />
+
 2. Join the domain
 
 Then:
