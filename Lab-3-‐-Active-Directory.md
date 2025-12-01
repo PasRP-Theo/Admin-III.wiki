@@ -96,6 +96,9 @@ Install these roles:
 
 
 2. Use a domain name in `.lab` (e.g. `example.lab`)
+
+<img width="713" height="499" alt="image" src="https://github.com/user-attachments/assets/f062c772-45d7-4f0c-8acd-bae045a4353c" />
+
 3. Restart the server
 
 ### Post-Installation Verification
