@@ -111,6 +111,8 @@ Run in Command Prompt:
 dcdiag
 ```
 
+<img width="924" height="606" alt="Capture d’écran du 2025-12-01 22-32-49" src="https://github.com/user-attachments/assets/6b930d92-4e56-488c-8bf9-575938d8588b" />
+
 ```
 dcdiag /test:DNS
 ```
