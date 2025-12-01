@@ -101,6 +101,8 @@ Install these roles:
 
 3. Restart the server
 
+<img width="567" height="465" alt="image" src="https://github.com/user-attachments/assets/62bbc364-4f36-4f9b-9157-907da12019ce" />
+
 ### Post-Installation Verification
 
 Run in Command Prompt:
