@@ -58,6 +58,8 @@ For this lab, deploy **two virtual machines** with Windows Server 2025:
 ### Domain Controller Preparation (DC01)
 
 1. **Rename the server** (e.g., `DC01`)
+<img width="467" height="221" alt="image" src="https://github.com/user-attachments/assets/cc64183b-b6b4-4d2f-8fe0-89fa0536c4c6" />
+
 2. **Set the time zone**: Brussels
 3. **Configure a static IP**:
 
