@@ -136,11 +136,15 @@ Create these OUs:
 * `groups`
 * `computers`
 
+<img width="190" height="166" alt="image" src="https://github.com/user-attachments/assets/34bc8a27-d8bc-41ee-9d2f-9ae26c60723f" />
+
 ### Creating Users and Groups
 
 1. Create a **user** with your name in `users`
 2. Create a **group** named `students` in `groups`
 3. Add your user to the `students` group
+
+<img width="606" height="518" alt="Capture d’écran du 2025-12-01 23-24-21" src="https://github.com/user-attachments/assets/12f7fbe8-f828-44a9-bf10-2192a53857a1" />
 
 ---
 
