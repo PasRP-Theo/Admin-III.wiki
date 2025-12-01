@@ -91,6 +91,10 @@ Install these roles:
 ### Domain Controller Promotion
 
 1. Promote the server to Domain Controller
+
+<img width="729" height="485" alt="image" src="https://github.com/user-attachments/assets/b7280d0e-d042-4289-aea0-beba41db8cc0" />
+
+
 2. Use a domain name in `.lab` (e.g. `example.lab`)
 3. Restart the server
 
