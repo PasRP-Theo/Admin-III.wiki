@@ -11,6 +11,24 @@ Use of AI for formatting the wiki and translation.
 
 ---
 
+## what is an domain controller ?
+
+A Domain controller is a server taht hosts Active Directory. Active Directory is the database and directory service that allow an organization to manage :
+
+* users
+* groups
+* computers
+* authorisation and access rights
+* Group Policy Objects (GPOs)
+
+the controller domain uses these informations to
+
+* authenticate users of the domain
+* apply the security rules and the gpo
+* control and secure access to resources
+
+---
+
 # Introduction
 
 Ce wiki contient l'ensemble des observations effectuées lors du TP sur les rôles FSMO d'Active Directory.  
