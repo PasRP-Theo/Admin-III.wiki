@@ -29,6 +29,8 @@ the controller domain uses these informations to
 
 it ensure that only authorized users can access certain thing in the network by checking the login credentials. 
 
+<img width="400" height="400" alt="—Pngtree—modern isometric server illustrated on_6202098(1)" src="https://github.com/user-attachments/assets/2a5c5f99-32f5-4798-ba06-7f241a180a79" />
+
 ---
 
 # Introduction
@@ -174,6 +176,7 @@ Dans un environnement multi-domaines, son absence cause des incohérences.
 Deux méthodes permettent de transférer les rôles FSMO vers un autre DC.
 
 ## Méthode GUI (MMC)
+
 
 Selon le rôle :
 
