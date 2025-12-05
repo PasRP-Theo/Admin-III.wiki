@@ -22,7 +22,7 @@ Ce document décrit :
 - Connexion Internet pour télécharger les paquets.
 
 ### Machine pour LibreNMS
-- VM Linux (Ubuntu 22.04 conseillé)  
+- VM Linux (Ubuntu)  
   - 2 vCPU  
   - 2–4 Go RAM  
   - 20 Go disque  
@@ -34,13 +34,13 @@ Ce document décrit :
 ## 3. Déploiement de LibreNMS
 
 Il existe plusieurs méthodes (packages, Docker, OVA).  
-La méthode suivante utilise **Ubuntu 22.04 + installation officielle**.
+La méthode suivante utilise **Ubuntu + installation officielle**.
 
 ---
 
 ### 3.1 Installation du système
 
-Créer une VM dans Proxmox avec Ubuntu Server 22.04.  
+Créer une VM dans Proxmox avec Ubuntu Server.  
 Puis mettre à jour :
 
 ```bash
