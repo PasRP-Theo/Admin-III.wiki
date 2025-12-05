@@ -24,10 +24,10 @@ A Domain controller is a server taht hosts Active Directory. Active Directory is
 the controller domain uses these informations to
 
 * authenticate users of the domain
-* apply the security rules and the gpo
+* apply the security rules and the gpo set in the active directory
 * control and secure access to resources
 
-it ensure that only authorized users can access certain thing in the network by checking the login credentials 
+it ensure that only authorized users can access certain thing in the network by checking the login credentials. 
 
 ---
 
