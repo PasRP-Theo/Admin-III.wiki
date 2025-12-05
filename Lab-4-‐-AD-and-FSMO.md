@@ -33,6 +33,10 @@ it ensure that only authorized users can access certain thing in the network by 
 
 ---
 
+## The 5 FSMO roles 
+
+---
+
 # Introduction
 
 Ce wiki contient l'ensemble des observations effectuées lors du TP sur les rôles FSMO d'Active Directory.  
