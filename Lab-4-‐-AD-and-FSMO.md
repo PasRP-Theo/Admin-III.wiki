@@ -27,6 +27,8 @@ the controller domain uses these informations to
 * apply the security rules and the gpo
 * control and secure access to resources
 
+it ensure that only authorized users can access certain thing in the network by checking the login credentials 
+
 ---
 
 # Introduction
