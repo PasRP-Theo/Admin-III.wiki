@@ -93,9 +93,7 @@ Get-ADDomainController -Filter *
 
 <img width="955" height="548" alt="image" src="https://github.com/user-attachments/assets/aab43d6f-f686-4fa7-a1e1-e357d9d0e727" />
 
-
 dans l'image au dessus, on peut constater qu'il s'agit bien du poste client```PC-1601.stu1601.lab```
-
 
 ```bash
 ComputerObjectDN : CN=PC-1601,OU=Domain Controllers,DC=stu1601,DC=lab
@@ -163,6 +161,8 @@ netdom query fsmo
 
 <img width="358" height="201" alt="image" src="https://github.com/user-attachments/assets/5ab6398c-e081-4574-ac7e-3dddda16eeea" />
 <img width="863" height="511" alt="image" src="https://github.com/user-attachments/assets/de7ed9e6-8bba-4340-98bf-ac9415464d61" />
+<img width="335" height="345" alt="image" src="https://github.com/user-attachments/assets/fa473baf-bc69-4224-9f41-e3c460993658" />
+
 
 
 ### Observations
