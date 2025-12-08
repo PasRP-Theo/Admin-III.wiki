@@ -5,9 +5,9 @@
 * Liam Gérard
 * Théo Mertens
 * Edward Gay
-* Barish Oczelik
+* Barish Ozcelik 👑
 
-Use of AI for formatting the wiki and translation.
+Use of AI for formatting the wiki and translation 🤖
 
 ---
 
