@@ -84,6 +84,11 @@ ensuite, lors de la promotion
 
 <img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/9d699eac-b704-4998-8581-34c4530f5e1e" />
 
+pour vérifier que la promotion du poste client en controller de domain a bien fonctionné, entrer la commande suivante 
+
+```bash
+Get-ADDomainController -Filter *
+```
 
 - Créer **deux domaines** dans la forêt.  
 - Vérifier les rôles FSMO via :
