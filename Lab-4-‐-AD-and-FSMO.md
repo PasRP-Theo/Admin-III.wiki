@@ -113,7 +113,20 @@ avant de se rendre plus loins dans le tp, verifions d'abord si tous est en ordre
 repadmin /replsummary
 ```
 
+et cette commande ci 
 
+```bash
+netdom query fsmo
+```
+cette commande permet de savoir quel controller domain possède quel rôle FSMO. et nous obtenons ceci en sortie :
+
+```bash
+Schema master            DC-1601.stu1601.lab
+Domain naming master     DC-1601.stu1601.lab
+PDC                      DC-1601.stu1601.lab
+RID pool manager         DC-1601.stu1601.lab
+Infrastructure master    DC-1601.stu1601.lab
+```
 
 - Créer **deux domaines** dans la forêt.  
 - Vérifier les rôles FSMO via :
