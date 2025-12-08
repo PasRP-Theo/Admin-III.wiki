@@ -78,6 +78,7 @@ ensuite, lors de la promotion
 
 <img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/1f732d05-6713-4a1f-98df-a8d781416daf" />
 
+<img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/3941c708-c8e6-4955-9932-5091379a7424" />
 
 - Créer **deux domaines** dans la forêt.  
 - Vérifier les rôles FSMO via :
