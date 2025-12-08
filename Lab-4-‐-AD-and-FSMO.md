@@ -82,9 +82,8 @@ Ici indiquer le nom que vous avez sur votre controller ainsi que votre mdp, ici 
 
 <img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/1f732d05-6713-4a1f-98df-a8d781416daf" />
 
-après ceci fait suivant avec chaque fois les paramètre par défaut
+après ceci fait suivant avec chaque fois les paramètre par défaut, 
 
-<img width="955" height="548" alt="image" src="https://github.com/user-attachments/assets/aab43d6f-f686-4fa7-a1e1-e357d9d0e727" />
 
 pour vérifier que la promotion du poste client en controller de domain a bien fonctionné, entrer la commande suivante 
 
@@ -92,7 +91,10 @@ pour vérifier que la promotion du poste client en controller de domain a bien f
 Get-ADDomainController -Filter *
 ```
 
-dans l'image en dessous, on peut constater pour le hostname ```PC-1601.stu1601.lab```
+<img width="955" height="548" alt="image" src="https://github.com/user-attachments/assets/aab43d6f-f686-4fa7-a1e1-e357d9d0e727" />
+
+
+dans l'image au dessus, on peut constater qu'il s'agit bien du poste client```PC-1601.stu1601.lab```
 
 
 ```bash
@@ -121,6 +123,23 @@ PDC                      DC-1601.stu1601.lab
 RID pool manager         DC-1601.stu1601.lab
 Infrastructure master    DC-1601.stu1601.lab
 ```
+
+1. Shéma master -> DC-1601.stu1601.lab 
+
+   C’est le seul DC qui peut modifier le schéma Active Directory
+
+2. Domain naming master
+   
+   C'est le seul autorisé à ajouter ou supprimer des domaines.
+
+3. PDC Emulator → DC-1601
+
+   C'est le chef pour les mots de passe et l'heure.
+
+4. RID Pool Manager → DC-1601
+   
+   C’est le DC qui distribue les RIDs, nécessaires pour créer des objets AD.
+
 
 - Créer **deux domaines** dans la forêt.  
 - Vérifier les rôles FSMO via :
