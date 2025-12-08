@@ -107,7 +107,13 @@ ComputerObjectDN : CN=PC-1601,OU=Domain Controllers,DC=stu1601,DC=lab
 
 On a a bien réussi a promouvoir le poste client en controller domain !
 
-avant de se rendre plus loins dans le tp, verifions d'abord si tous est en ordre 
+avant de se rendre plus loins dans le tp, verifions d'abord si tous est en ordre, pour cela on entre 
+
+```bash
+repadmin /replsummary
+```
+
+
 
 - Créer **deux domaines** dans la forêt.  
 - Vérifier les rôles FSMO via :
