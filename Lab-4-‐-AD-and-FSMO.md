@@ -74,6 +74,8 @@ ensuite, lors de la promotion
 
 <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/aa51fc5e-b55f-45e4-9ce1-424a1b295b4a" />
 
+Rendez vous sur server manager, cliquer sur le drapeau avec l'icone ⚠️ et vous devriez voir promote this server to a controller domain
+
 <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/6e519b3e-84de-497e-ac95-96ce957205a8" />
 
 Ici indiquer le nom que vous avez sur votre controller ainsi que votre mdp, ici on entre Administrator 
