@@ -82,13 +82,7 @@ Ici indiquer le nom que vous avez sur votre controller ainsi que votre mdp, ici 
 
 <img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/1f732d05-6713-4a1f-98df-a8d781416daf" />
 
-hhh
-
-<img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/3941c708-c8e6-4955-9932-5091379a7424" />
-
-<img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/310c00ed-3dc0-497f-86e3-8e756d0bfe6c" />
-
-<img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/9d699eac-b704-4998-8581-34c4530f5e1e" />
+après ceci fait suivant avec chaque fois les paramètre par défaut
 
 <img width="955" height="548" alt="image" src="https://github.com/user-attachments/assets/aab43d6f-f686-4fa7-a1e1-e357d9d0e727" />
 
