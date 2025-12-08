@@ -156,6 +156,9 @@ netdom query fsmo
 ### Manipulations
 
 - Arrêter le DC détenant le Schema Master.
+
+<img width="378" height="384" alt="image" src="https://github.com/user-attachments/assets/2e8127cf-2d89-4f91-b30b-ece66e43e80a" />
+
 - Tenter d'ajouter un attribut via ADSI Edit.
 
 ### Observations
