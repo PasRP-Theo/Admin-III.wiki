@@ -68,6 +68,11 @@ Pour réaliser les exercices :
 
 <img width="731" height="486" alt="Capture d’écran du 2025-12-08 09-41-38" src="https://github.com/user-attachments/assets/2a2b3a8e-9a08-48e3-bf19-22d5698243ed" />
 
+ensuite, lors de la promotion 
+
+<img width="781" height="563" alt="image" src="https://github.com/user-attachments/assets/cf02a533-45ed-45d3-b6ce-518addfe7545" />
+
+
 - Créer **deux domaines** dans la forêt.  
 - Vérifier les rôles FSMO via :
 ```powershell
