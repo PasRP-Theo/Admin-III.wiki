@@ -161,6 +161,10 @@ netdom query fsmo
 
 - Tenter d'ajouter un attribut via ADSI Edit.
 
+<img width="358" height="201" alt="image" src="https://github.com/user-attachments/assets/5ab6398c-e081-4574-ac7e-3dddda16eeea" />
+<img width="863" height="511" alt="image" src="https://github.com/user-attachments/assets/de7ed9e6-8bba-4340-98bf-ac9415464d61" />
+
+
 ### Observations
 
 - Modification impossible.
