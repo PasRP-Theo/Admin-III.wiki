@@ -74,6 +74,7 @@ ensuite, lors de la promotion
 
 <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/aa51fc5e-b55f-45e4-9ce1-424a1b295b4a" />
 
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/6e519b3e-84de-497e-ac95-96ce957205a8" />
 
 
 - Créer **deux domaines** dans la forêt.  
