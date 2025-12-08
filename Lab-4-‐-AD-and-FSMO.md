@@ -118,7 +118,7 @@ et cette commande ci
 ```bash
 netdom query fsmo
 ```
-cette commande permet de savoir quel controller domain possède quel rôle FSMO. et nous obtenons ceci en sortie :
+cette commande permet de savoir quel controller domain possède quel rôle FSMO. et nous obtenons ceci en sortie 
 
 ```bash
 Schema master            DC-1601.stu1601.lab
