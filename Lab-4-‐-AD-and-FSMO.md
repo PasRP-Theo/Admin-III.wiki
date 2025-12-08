@@ -65,6 +65,9 @@ Chaque rôle sera testé par simulation d'une panne comme demandé dans le TP.
 Pour réaliser les exercices :
 
 - Déployer un **second contrôleur de domaine (DC2)**.  
+
+<img width="731" height="486" alt="Capture d’écran du 2025-12-08 09-41-38" src="https://github.com/user-attachments/assets/2a2b3a8e-9a08-48e3-bf19-22d5698243ed" />
+
 - Créer **deux domaines** dans la forêt.  
 - Vérifier les rôles FSMO via :
 ```powershell
