@@ -1,55 +1,55 @@
-# Lab 5 — SNMP & Monitoring avec LibreNMS
+# Lab 5 — SNMP & Monitoring with LibreNMS
 
 ## 1. Introduction
 
-Ce laboratoire a pour objectif de mettre en pratique les notions liées à la supervision d’infrastructure.  
-L’exercice consiste à installer un serveur **LibreNMS**, puis à ajouter vos deux hôtes **Proxmox** afin de surveiller leur activité via le protocole **SNMP**.
+This laboratory aims to practice concepts related to infrastructure supervision.
+The exercise consists of installing a **LibreNMS** server, then adding your two **Proxmox** hosts to monitor their activity via the **SNMP** protocol.
 
-Ce document décrit :
-- le déploiement complet de LibreNMS,
-- la configuration des hôtes Proxmox,
-- les concepts fondamentaux de SNMP (OID, MIB, community, SNMPv3, traps),
-- les analyses Wireshark nécessaires,
-- toutes les étapes permettant à un débutant de reproduire l’infrastructure.
-
----
-
-## 2. Prérequis
-
-### Infrastructure Proxmox
-- Un cluster composé de **2 hôtes Proxmox** opérationnels.
-- Capacité à déployer des machines virtuelles.
-- Connexion Internet pour télécharger les paquets.
-
-### Machine pour LibreNMS
-- VM Linux (Ubuntu)  
-  - 2 vCPU  
-  - 2–4 Go RAM  
-  - 20 Go disque  
-- Accès SSH  
-- Connexion Internet
+This document describes:
+- complete LibreNMS deployment,
+- Proxmox host configuration,
+- fundamental SNMP concepts (OID, MIB, community, SNMPv3, traps),
+- necessary Wireshark analysis,
+- all steps allowing a beginner to reproduce the infrastructure.
 
 ---
 
-## 3. Déploiement de LibreNMS
+## 2. Prerequisites
 
-Il existe plusieurs méthodes (packages, Docker, OVA).  
-La méthode suivante utilise **Ubuntu + installation officielle**.
+### Proxmox Infrastructure
+- A cluster composed of **2 operational Proxmox hosts**.
+- Ability to deploy virtual machines.
+- Internet connection to download packages.
+
+### Machine for LibreNMS
+- Linux VM (Ubuntu)
+  - 2 vCPU
+  - 2–4 GB RAM
+  - 20 GB disk
+- SSH access
+- Internet connection
 
 ---
 
-### 3.1 Installation du système
+## 3. LibreNMS Deployment
 
-Créer une VM dans Proxmox avec Ubuntu Server.  
-Puis mettre à jour :
+There are several methods (packages, Docker, OVA).
+The following method uses **Ubuntu + official installation**.
+
+---
+
+### 3.1 System Installation
+
+Create a VM in Proxmox with Ubuntu Server.
+Then update:
 
 ```bash
 sudo apt update && sudo apt upgrade -y
-````
+```
 
 ---
 
-### 3.2 Installation des dépendances
+### 3.2 Installation of Dependencies
 
 ```bash
 sudo apt install -y software-properties-common \
@@ -61,17 +61,17 @@ sudo apt install -y software-properties-common \
 
 ---
 
-### 3.3 Configuration de MariaDB
+### 3.3 MariaDB Configuration
 
 ```bash
 sudo mysql -u root -p
 ```
 
-Dans le shell SQL :
+In the SQL shell:
 
 ```sql
 CREATE DATABASE librenms CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'librenms'@'localhost' IDENTIFIED BY 'motdepasse';
+CREATE USER 'librenms'@'localhost' IDENTIFIED BY 'password';
 GRANT ALL PRIVILEGES ON librenms.* TO 'librenms'@'localhost';
 FLUSH PRIVILEGES;
 EXIT;
@@ -79,7 +79,7 @@ EXIT;
 
 ---
 
-### 3.4 Installation de LibreNMS
+### 3.4 LibreNMS Installation
 
 ```bash
 cd /opt
@@ -89,9 +89,9 @@ sudo chown -R www-data:www-data /opt/librenms
 
 ---
 
-### 3.5 Configuration Nginx
+### 3.5 Nginx Configuration
 
-Créer le fichier `/etc/nginx/conf.d/librenms.conf` :
+Create the file `/etc/nginx/conf.d/librenms.conf`:
 
 ```nginx
 server {
@@ -112,7 +112,7 @@ server {
 }
 ```
 
-Redémarrer :
+Restart:
 
 ```bash
 sudo systemctl restart nginx php-fpm
@@ -120,21 +120,21 @@ sudo systemctl restart nginx php-fpm
 
 ---
 
-### 3.6 Configuration SNMP sur le serveur LibreNMS
+### 3.6 SNMP Configuration on LibreNMS Server
 
 ```bash
 sudo nano /etc/snmp/snmpd.conf
 ```
 
-Modifier :
+Modify:
 
 ```bash
 rocommunity public
-sysLocation Salle d’infra
+sysLocation Data Center Room
 sysContact admin@example.com
 ```
 
-Puis :
+Then:
 
 ```bash
 sudo systemctl restart snmpd
@@ -142,151 +142,152 @@ sudo systemctl restart snmpd
 
 ---
 
-### 3.7 Accès à LibreNMS
+### 3.7 Access to LibreNMS
 
-Ouvrir dans un navigateur :
+Open in a web browser:
 
 ```
-http://IP_DE_LA_VM
+http://VM_IP_ADDRESS
 ```
 
-Compléter l’installation via l’interface.
+Complete the installation via the interface.
 
 ---
 
-## 4. Ajout des hôtes Proxmox à LibreNMS
+## 4. Adding Proxmox Hosts to LibreNMS
 
 ---
 
-### 4.1 Activer SNMP sur Proxmox
+### 4.1 Enable SNMP on Proxmox
 
-Sur chaque hôte :
+On each host:
 
 ```bash
 apt install snmpd
 ```
 
-Éditer `/etc/snmp/snmpd.conf` :
+Edit `/etc/snmp/snmpd.conf`:
 
 ```bash
 rocommunity public
 agentAddress udp:161
 ```
 
-Redémarrer :
+Restart:
 
 ```bash
 systemctl restart snmpd
 ```
 
-Tester depuis LibreNMS :
+Test from LibreNMS:
 
 ```bash
-snmpwalk -v2c -c public IP_PROXMOX
+snmpwalk -v2c -c public PROXMOX_IP
 ```
 
 ---
 
-### 4.2 Ajouter l’hôte dans LibreNMS
+### 4.2 Add Host in LibreNMS
 
-Dans l’interface web :
+In the web interface:
 
 1. **Devices → Add Device**
-2. Saisir :
+2. Enter:
+   * Hostname/IP: IP of the Proxmox node
+   * SNMP version: v2c
+   * Community: `public`
+3. Save
 
-   * Hostname/IP : IP du nœud Proxmox
-   * SNMP version : v2c
-   * Community : `public`
-3. Sauvegarder
-
-Répéter pour les deux hôtes.
+Repeat for both hosts.
 
 ---
 
-## 5. Synthèse des concepts SNMP
+## 5. Summary of SNMP Concepts
 
-### 5.1 OID et MIB
+### 5.1 OID and MIB
 
-Une **OID** (Object Identifier) est une adresse numérique unique pointant vers une information supervisable, par ex. :
+An **OID** (Object Identifier) is a unique numeric address pointing to a monitorable piece of information, for example:
 
 ```
 1.3.6.1.2.1.1.5.0
 ```
 
-Une **MIB** (Management Information Base) est un fichier qui traduit les OID en noms lisibles et organise ces informations.
-Elle permet de comprendre ce que représente chaque OID.
+A **MIB** (Management Information Base) is a file that translates OIDs into readable names and organizes this information.
+It allows you to understand what each OID represents.
 
 ---
 
-### 5.2 Community et authentification
+### 5.2 Community and Authentication
 
-SNMPv1/v2c utilise une **community string**, comparable à un mot de passe transmis en clair.
+SNMPv1/v2c uses a **community string**, similar to a password transmitted in clear text.
 
-Types :
+Types:
 
-* `rocommunity` : lecture seule
-* `rwcommunity` : lecture + écriture (à éviter)
+* `rocommunity`: read-only
+* `rwcommunity`: read + write (to be avoided)
 
-Ce mécanisme est simple, mais peu sécurisé.
+This mechanism is simple, but not secure.
 
 ---
 
-### 5.3 Avantages de SNMPv3
+### 5.3 Advantages of SNMPv3
 
-* **Authentification forte** (hash)
-* **Chiffrement du trafic** (AES)
-* **Contrôle d’accès avancé**
+* **Strong authentication** (hash)
+* **Traffic encryption** (AES)
+* **Advanced access control**
 
-SNMPv3 est la version recommandée dans un environnement sécurisé.
+SNMPv3 is the recommended version in a secure environment.
 
 ---
 
 ### 5.4 SNMP Traps
 
-Contrairement aux requêtes classiques (pull), un trap est **poussé** automatiquement par l’équipement.
+Unlike classical requests (pull), a trap is **pushed** automatically by the equipment.
 
-Use cases :
+Use cases:
 
-* Perte de lien
-* Surcharge CPU
-* Défaillance matérielle
+* Link loss
+* CPU overload
+* Hardware failure
 
-Ils permettent une détection quasi instantanée.
-
----
-
-## 6. Analyse Wireshark (à compléter avec captures)
-
-Captures recommandées :
-
-### 1. Requête SNMPv2c
-
-* Montrer la community en clair
-* Identifier l’OID interrogée
-* Commenter la structure PDU
-
-### 2. Requête SNMPv3
-
-* Montrer le trafic chiffré
-* Comparer avec v2c
-
-### 3. Trap SNMP
-
-* Montrer l’absence d’interrogation préalable
-* Identifier le type de trap
+They allow near-instantaneous detection.
 
 ---
 
-## 7. Documentation de l’infrastructure
+## 6. Wireshark Analysis (to be completed with captures)
 
-Inclure :
+Recommended captures:
 
-* Schéma Proxmox + VM LibreNMS
-* Ports utilisés :
+### 1. SNMPv2c Request
 
+* Show the community in clear text
+* Identify the interrogated OID
+* Comment on the PDU structure
+
+### 2. SNMPv3 Request
+
+* Show encrypted traffic
+* Compare with v2c
+
+### 3. SNMP Trap
+
+* Show the absence of preliminary interrogation
+* Identify the trap type
+
+---
+
+## 7. Infrastructure Documentation
+
+Include:
+
+* Proxmox + LibreNMS VM diagram
+* Ports used:
   * 161/UDP (SNMP)
   * 162/UDP (Traps)
-  * 80/443 (Web LibreNMS)
-* Étapes de déploiement
-* Configuration SNMP
-* Vérifications (`snmpwalk`)
+  * 80/443 (LibreNMS Web)
+* Deployment steps
+* SNMP configuration
+* Verifications (`snmpwalk`)
+
+Use of IA for translation
+https://www.perplexity.ai/search/lab-5-snmp-monitoring-avec-lib-Uldtwyq4Rz27X9qIQkpbZQ?preview=1#0
