@@ -163,6 +163,11 @@ netdom query fsmo
 <img width="863" height="511" alt="image" src="https://github.com/user-attachments/assets/de7ed9e6-8bba-4340-98bf-ac9415464d61" />
 <img width="335" height="345" alt="image" src="https://github.com/user-attachments/assets/fa473baf-bc69-4224-9f41-e3c460993658" />
 <img width="413" height="391" alt="image" src="https://github.com/user-attachments/assets/240cc081-9726-4938-8e31-545a778cb8eb" />
+<img width="766" height="516" alt="image" src="https://github.com/user-attachments/assets/bdd4bd6d-8e27-45c8-9e49-b69aba3157c1" />
+<img width="383" height="338" alt="image" src="https://github.com/user-attachments/assets/59b0efd6-77dd-4c6a-9185-b13ca23f564b" />
+<img width="383" height="338" alt="image" src="https://github.com/user-attachments/assets/3c619312-78f7-43c5-9c08-eb8a33819b96" />
+<img width="383" height="338" alt="image" src="https://github.com/user-attachments/assets/e69bfb1a-7679-4acf-8e29-4b4026e4aaca" />
+
 
 
 ### Observations
