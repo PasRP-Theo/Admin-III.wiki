@@ -76,7 +76,11 @@ ensuite, lors de la promotion
 
 <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/6e519b3e-84de-497e-ac95-96ce957205a8" />
 
+Ici indiquer le nom que vous avez sur votre controller ainsi que votre mdp, ici on entre Administrator 
+
 <img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/1f732d05-6713-4a1f-98df-a8d781416daf" />
+
+hhh
 
 <img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/3941c708-c8e6-4955-9932-5091379a7424" />
 
@@ -84,11 +88,22 @@ ensuite, lors de la promotion
 
 <img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/9d699eac-b704-4998-8581-34c4530f5e1e" />
 
+<img width="955" height="548" alt="image" src="https://github.com/user-attachments/assets/aab43d6f-f686-4fa7-a1e1-e357d9d0e727" />
+
 pour vérifier que la promotion du poste client en controller de domain a bien fonctionné, entrer la commande suivante 
 
 ```bash
 Get-ADDomainController -Filter *
 ```
+
+dans l'image en dessous, on peut constater pour le hostname ```PC-1601.stu1601.lab```
+
+
+```bash
+ComputerObjectDN : CN=PC-1601,OU=Domain Controllers,DC=stu1601,DC=lab
+```
+
+On a a bien réussi a promouvoir le poste client en controller domain !
 
 - Créer **deux domaines** dans la forêt.  
 - Vérifier les rôles FSMO via :
