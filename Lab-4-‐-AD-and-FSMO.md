@@ -82,6 +82,9 @@ ensuite, lors de la promotion
 
 <img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/310c00ed-3dc0-497f-86e3-8e756d0bfe6c" />
 
+<img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/9d699eac-b704-4998-8581-34c4530f5e1e" />
+
+
 - Créer **deux domaines** dans la forêt.  
 - Vérifier les rôles FSMO via :
 ```powershell
