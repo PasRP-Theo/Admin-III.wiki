@@ -5,29 +5,29 @@
 * Liam Gérard
 * Théo Mertens
 * Edward Gay
-* Barish Ozcelik 👑
+* Barish Ozcelik 
 
-Use of AI for formatting the wiki and translation 🤖
+AI used for formatting the wiki and translation: https://www.perplexity.ai/search/peux-tu-traduire-en-anglais-ce-rZ9OlxFTQcG7I1PzevLCAQ?preview=1#1
 
 ---
 
-## what is an domain controller ?
+## What is a Domain Controller?
 
-A Domain controller is a server taht hosts Active Directory. Active Directory is the database and directory service that allow an organization to manage :
+A Domain Controller is a server that hosts Active Directory. Active Directory is the database and directory service that allows an organization to manage:
 
 * users
 * groups
 * computers
-* authorisation and access rights
+* authorization and access rights
 * Group Policy Objects (GPOs)
 
-the controller domain uses these informations to
+The domain controller uses this information to:
 
-* authenticate users of the domain
-* apply the security rules and the gpo set in the active directory
+* authenticate domain users
+* apply security rules and GPOs set in the Active Directory
 * control and secure access to resources
 
-it ensure that only authorized users can access certain thing in the network by checking the login credentials. 
+It ensures that only authorized users can access certain things in the network by checking login credentials.
 
 <img width="400" height="400" alt="—Pngtree—modern isometric server illustrated on_6202098(1)" src="https://github.com/user-attachments/assets/2a5c5f99-32f5-4798-ba06-7f241a180a79" />
 
@@ -39,53 +39,53 @@ it ensure that only authorized users can access certain thing in the network by 
 
 # Introduction
 
-Ce wiki contient l'ensemble des observations effectuées lors du TP sur les rôles FSMO d'Active Directory.  
-L'objectif est de comprendre le comportement d'un environnement AD en cas d'indisponibilité d'un rôle critique, et d'apprendre à transférer ou reprendre ces rôles.
+This wiki contains all the observations made during the lab on Active Directory FSMO roles.  
+The objective is to understand the behavior of an AD environment in case of unavailability of a critical role, and to learn how to transfer or seize these roles.
 
 ---
 
-# 1. Présentation des FSMO
+# 1. FSMO Overview
 
-Active Directory repose sur 5 rôles FSMO :
+Active Directory relies on 5 FSMO roles:
 
-| Rôle | Portée | Description |
+| Role | Scope | Description |
 |------|--------|-------------|
-| **Schema Master** | Forêt | Gère les modifications du schéma AD |
-| **Domain Naming Master** | Forêt | Gère l'ajout/retrait de domaines |
-| **RID Master** | Domaine | Attribue les pools RID aux DC |
-| **PDC Emulator** | Domaine | Authentification, mots de passe, Time Server |
-| **Infrastructure Master** | Domaine | Met à jour les références inter-domaines |
+| **Schema Master** | Forest | Manages AD schema modifications |
+| **Domain Naming Master** | Forest | Manages addition/removal of domains |
+| **RID Master** | Domain | Assigns RID pools to DCs |
+| **PDC Emulator** | Domain | Authentication, passwords, Time Server |
+| **Infrastructure Master** | Domain | Updates cross-domain references |
 
-Chaque rôle sera testé par simulation d'une panne comme demandé dans le TP.
+Each role will be tested by simulating a failure as requested in the lab.
 
 ---
 
-# 2. Préparation du laboratoire
+# 2. Lab Preparation
 
-Pour réaliser les exercices :
+To perform the exercises:
 
-- Déployer un **second contrôleur de domaine (DC2)**.  
+- Deploy a **second domain controller (DC2)**.  
 
 <img width="800" height="400" alt="Capture d’écran du 2025-12-08 09-41-38" src="https://github.com/user-attachments/assets/2a2b3a8e-9a08-48e3-bf19-22d5698243ed" />
 
-ensuite, lors de la promotion 
+Next, during the promotion:
 
 <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/cf02a533-45ed-45d3-b6ce-518addfe7545" />
 
 <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/aa51fc5e-b55f-45e4-9ce1-424a1b295b4a" />
 
-Rendez vous sur server manager, cliquer sur le drapeau avec l'icone ⚠️ et vous devriez voir promote this server to a controller domain
+Go to Server Manager, click on the flag with the ⚠️ icon and you should see "Promote this server to a domain controller".
 
 <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/6e519b3e-84de-497e-ac95-96ce957205a8" />
 
-Ici indiquer le nom que vous avez sur votre controller ainsi que votre mdp, ici on entre Administrator 
+Here, specify the name you have on your controller as well as your password; here we enter `Administrator`.
 
 <img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/1f732d05-6713-4a1f-98df-a8d781416daf" />
 
-après ceci fait suivant avec chaque fois les paramètre par défaut, 
+After this is done, click Next using the default parameters each time.
 
 
-pour vérifier que la promotion du poste client en controller de domain a bien fonctionné, entrer la commande suivante 
+To verify that the promotion of the client machine to domain controller was successful, enter the following command:
 
 ```bash
 Get-ADDomainController -Filter *
@@ -93,26 +93,26 @@ Get-ADDomainController -Filter *
 
 <img width="955" height="548" alt="image" src="https://github.com/user-attachments/assets/aab43d6f-f686-4fa7-a1e1-e357d9d0e727" />
 
-dans l'image au dessus, on peut constater qu'il s'agit bien du poste client```PC-1601.stu1601.lab```
+In the image above, we can see that it is indeed the client machine `PC-1601.stu1601.lab`
 
 ```bash
 ComputerObjectDN : CN=PC-1601,OU=Domain Controllers,DC=stu1601,DC=lab
 ```
 
-On a a bien réussi a promouvoir le poste client en controller domain !
+We have successfully promoted the client machine to a domain controller!
 
-avant de se rendre plus loins dans le tp, verifions d'abord si tous est en ordre, pour cela on entre 
+Before going further in the lab, let's first verify that everything is in order. To do this, enter:
 
 ```bash
 repadmin /replsummary
 ```
 
-et cette commande ci 
+And this command:
 
 ```bash
 netdom query fsmo
 ```
-cette commande permet de savoir quel controller domain possède quel rôle FSMO. et nous obtenons ceci en sortie 
+This command allows us to know which domain controller holds which FSMO role. We get this output:
 
 ```bash
 Schema master            DC-1601.stu1601.lab
@@ -122,42 +122,42 @@ RID pool manager         DC-1601.stu1601.lab
 Infrastructure master    DC-1601.stu1601.lab
 ```
 
-1. Shéma master -> DC-1601.stu1601.lab 
+1. Schema Master -> DC-1601.stu1601.lab 
 
-   C’est le seul DC qui peut modifier le schéma Active Directory
+   It is the only DC that can modify the Active Directory schema.
 
-2. Domain naming master
+2. Domain Naming Master
    
-   C'est le seul autorisé à ajouter ou supprimer des domaines.
+   It is the only one authorized to add or remove domains.
 
 3. PDC Emulator → DC-1601
 
-   C'est le chef pour les mots de passe et l'heure.
+   It is the leader for passwords and time.
 
 4. RID Pool Manager → DC-1601
    
-   C’est le DC qui distribue les RIDs, nécessaires pour créer des objets AD.
+   It is the DC that distributes RIDs, necessary for creating AD objects.
 
 
-- Créer **deux domaines** dans la forêt.  
-- Vérifier les rôles FSMO via :
+- Create **two domains** in the forest.  
+- Verify FSMO roles via:
 ```powershell
 netdom query fsmo
 ```
 
 ---
 
-# 3. Tests par rôle FSMO
+# 3. FSMO Role Testing
 
 ## Schema Master
 
-### Manipulations
+### Procedures
 
-- Arrêter le DC détenant le Schema Master.
+- Stop the DC holding the Schema Master role.
 
 <img width="378" height="384" alt="image" src="https://github.com/user-attachments/assets/2e8127cf-2d89-4f91-b30b-ece66e43e80a" />
 
-- Tenter d'ajouter un attribut via ADSI Edit.
+- Attempt to add an attribute via ADSI Edit.
 
 <img width="358" height="201" alt="image" src="https://github.com/user-attachments/assets/5ab6398c-e081-4574-ac7e-3dddda16eeea" />
 <img width="863" height="511" alt="image" src="https://github.com/user-attachments/assets/de7ed9e6-8bba-4340-98bf-ac9415464d61" />
@@ -173,113 +173,113 @@ netdom query fsmo
 ### Observations
 
 - Modification impossible.
-- Message d'erreur indiquant que le schéma est inaccessible.
+- Error message indicating that the schema is inaccessible.
 
-### Explication
+### Explanation
 
-Le schéma AD est unique dans la forêt → seul le Schema Master peut le modifier.  
-Si ce DC est hors ligne, aucune modification du schéma n'est autorisée.
+The AD schema is unique in the forest → only the Schema Master can modify it.  
+If this DC is offline, no schema modifications are allowed.
 
 ---
 
 ## Domain Naming Master
 
-### Manipulations
+### Procedures
 
-- Arrêter le DC possédant le rôle.
-- Essayer d'ajouter un domaine via Active Directory Domains and Trusts.
+- Stop the DC holding the role.
+- Try to add a domain via Active Directory Domains and Trusts.
 
 ### Observations
 
-- L'ajout du domaine échoue.
-- Message indiquant l'indisponibilité du Domain Naming Master.
+- Adding the domain fails.
+- Message indicating the unavailability of the Domain Naming Master.
 
-### Explication
+### Explanation
 
-Ce rôle gère l'ajout et la suppression de domaines → la forêt ne peut pas évoluer sans lui.
+This role manages the addition and removal of domains → the forest cannot evolve without it.
 
 ---
 
 ## RID Master
 
-### Manipulations
+### Procedures
 
-- Arrêter le DC RID Master.
-- Créer 10 nouveaux utilisateurs.
+- Stop the RID Master DC.
+- Create 10 new users.
 
 ### Observations
 
-- Les premiers utilisateurs se créent (pool local).
-- Après épuisement du pool : échec de création + erreur SID/RID.
+- The first users are created (local pool).
+- After pool exhaustion: creation failure + SID/RID error.
 
-### Explication
+### Explanation
 
-Chaque DC doit demander un pool RID au RID Master.  
-Sans ce rôle, plus aucun nouvel objet ne peut être créé après épuisement du pool.
+Each DC must request a RID pool from the RID Master.  
+Without this role, no new objects can be created after pool exhaustion.
 
 ---
 
 ## PDC Emulator
 
-### Manipulations
+### Procedures
 
-- Arrêter le PDC Emulator.
-- Changer le mot de passe d'un utilisateur.
+- Stop the PDC Emulator.
+- Change a user's password.
 
 ### Observations
 
-- Propagation lente voire impossible.
-- Problèmes d'authentification possibles.
+- Slow or impossible propagation.
+- Possible authentication problems.
 
-### Explication
+### Explanation
 
-Le PDC Emulator gère :
+The PDC Emulator manages:
 
-- les mots de passe prioritaires,
-- la synchronisation horaire,
-- l'authentification NTLM.
+- priority passwords,
+- time synchronization,
+- NTLM authentication.
 
-Son absence perturbe significativement la sécurité du domaine.
+Its absence significantly disrupts domain security.
 
 ---
 
 ## Infrastructure Master
 
-### Manipulations
+### Procedures
 
-- Arrêter l'Infrastructure Master.
-- Déplacer un utilisateur entre deux domaines.
-- Vérifier les références via ADSI Edit.
+- Stop the Infrastructure Master.
+- Move a user between two domains.
+- Verify references via ADSI Edit.
 
 ### Observations
 
-- Les références inter-domaines ne sont plus mises à jour.
-- Problèmes de cohérence dans les attributs.
+- Cross-domain references are no longer updated.
+- Consistency problems in attributes.
 
-### Explication
+### Explanation
 
-L'Infrastructure Master maintient les références inter-domaines.  
-Dans un environnement multi-domaines, son absence cause des incohérences.
+The Infrastructure Master maintains cross-domain references.  
+In a multi-domain environment, its absence causes inconsistencies.
 
 ---
 
-# 4. Failover et transfert de rôles
+# 4. Failover and Role Transfer
 
-Deux méthodes permettent de transférer les rôles FSMO vers un autre DC.
+Two methods allow transferring FSMO roles to another DC.
 
-## Méthode GUI (MMC)
+## GUI Method (MMC)
 
 
-Selon le rôle :
+Depending on the role:
 
-**Pour Schema Master :**
-- Ouvrir la console Schema Admin.
+**For Schema Master:**
+- Open the Schema Admin console.
 - Operations Master → Change.
 
-**Pour Domain Naming Master :**
+**For Domain Naming Master:**
 - Active Directory Domains and Trusts.
 - Operations Master → Change.
 
-**Pour RID, PDC Emulator, Infrastructure :**
+**For RID, PDC Emulator, Infrastructure:**
 - Active Directory Users and Computers.
 - Operations Master → Change.
