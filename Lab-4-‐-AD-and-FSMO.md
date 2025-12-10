@@ -70,17 +70,17 @@ To perform the exercises:
 
 Next, during the promotion:
 
-<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/cf02a533-45ed-45d3-b6ce-518addfe7545" />
+<img alt="image" src="https://github.com/user-attachments/assets/cf02a533-45ed-45d3-b6ce-518addfe7545" />
 
-<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/aa51fc5e-b55f-45e4-9ce1-424a1b295b4a" />
+<img alt="image" src="https://github.com/user-attachments/assets/aa51fc5e-b55f-45e4-9ce1-424a1b295b4a" />
 
 Go to Server Manager, click on the flag with the ⚠️ icon and you should see "Promote this server to a domain controller".
 
-<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/6e519b3e-84de-497e-ac95-96ce957205a8" />
+<img alt="image" src="https://github.com/user-attachments/assets/6e519b3e-84de-497e-ac95-96ce957205a8" />
 
 Here, specify the name you have on your controller as well as your password; here we enter `Administrator`.
 
-<img width="729" height="544" alt="image" src="https://github.com/user-attachments/assets/1f732d05-6713-4a1f-98df-a8d781416daf" />
+<img alt="image" src="https://github.com/user-attachments/assets/1f732d05-6713-4a1f-98df-a8d781416daf" />
 
 After this is done, click Next using the default parameters each time.
 
@@ -91,7 +91,7 @@ To verify that the promotion of the client machine to domain controller was succ
 Get-ADDomainController -Filter *
 ```
 
-<img width="955" height="548" alt="image" src="https://github.com/user-attachments/assets/aab43d6f-f686-4fa7-a1e1-e357d9d0e727" />
+<img alt="image" src="https://github.com/user-attachments/assets/aab43d6f-f686-4fa7-a1e1-e357d9d0e727" />
 
 In the image above, we can see that it is indeed the client machine `PC-1601.stu1601.lab`
 
