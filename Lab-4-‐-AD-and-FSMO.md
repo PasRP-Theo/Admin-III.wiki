@@ -29,7 +29,7 @@ The domain controller uses this information to:
 
 It ensures that only authorized users can access certain things in the network by checking login credentials.
 
-<img width="400" height="400" alt="—Pngtree—modern isometric server illustrated on_6202098(1)" src="https://github.com/user-attachments/assets/2a5c5f99-32f5-4798-ba06-7f241a180a79" />
+<img alt="—Pngtree—modern isometric server illustrated on_6202098(1)" src="https://github.com/user-attachments/assets/2a5c5f99-32f5-4798-ba06-7f241a180a79" />
 
 ---
 
@@ -66,7 +66,7 @@ To perform the exercises:
 
 - Deploy a **second domain controller (DC2)**.  
 
-<img width="800" height="400" alt="Capture d’écran du 2025-12-08 09-41-38" src="https://github.com/user-attachments/assets/2a2b3a8e-9a08-48e3-bf19-22d5698243ed" />
+<img alt="Capture d’écran du 2025-12-08 09-41-38" src="https://github.com/user-attachments/assets/2a2b3a8e-9a08-48e3-bf19-22d5698243ed" />
 
 Next, during the promotion:
 
