@@ -346,6 +346,9 @@ The password change was accepted locally, but its propagation could not be guara
 The Infrastructure Master maintains cross-domain references.  
 In a multi-domain environment, its absence causes inconsistencies.
 
+
+## Infrastructure Master
+
 ---
 
 # 4. Failover and Role Transfer
