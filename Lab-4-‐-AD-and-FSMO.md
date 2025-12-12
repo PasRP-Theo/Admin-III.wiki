@@ -186,6 +186,58 @@ turn on the dc-1601 again, and once you are in the machine go to the terminal an
 
 La commande ```repadmin /replsummary```, exécutée sur le contrôleur de domaine DC-1601, indique des erreurs de réplication. Ces erreurs sont normales et attendues car le contrôleur de domaine a été volontairement arrêté durant les tests FSMO, interrompant temporairement la réplication Active Directory.
 
+
+## RID Master
+
+turn off the dc-1601 one more time and go to the client vm that you have promoted to client and go to active directory domains and Trusts
+
+<img width="722" height="441" alt="image" src="https://github.com/user-attachments/assets/767d4077-64bc-4adb-a51a-8684abdb1217" />
+
+turn off the dc-1601 one more time and go to the client vm that you have promoted to client and go to active directory users and computers
+
+<img width="825" height="625" alt="image" src="https://github.com/user-attachments/assets/da62ab04-76b3-4488-a7bb-9f769fd89464" />
+
+go to the OU user that you have created, and create a user like shown in the images
+
+<img width="823" height="563" alt="image" src="https://github.com/user-attachments/assets/06a6de0a-0cc1-4b63-ac80-e2ee5fb98faa" />
+
+<img width="417" height="364" alt="image" src="https://github.com/user-attachments/assets/1a9422ab-4c0f-468c-a401-cb7584b1211c" />
+
+the password is : ```Longpassword100!```
+
+<img width="417" height="364" alt="image" src="https://github.com/user-attachments/assets/e5aaf093-85bd-4c4b-bed3-25ad6d684303" />
+
+click on finish and we have created our user !, do the same with the 9 other users as required in the tp 
+
+our model will be like this 
+
+👤 User 1
+
+* First name : User
+* Last name : Test1
+* Initial : (empty)
+* User logon name : user1
+
+
+👤 User 2
+
+* First name : User
+* Last name : Test2
+* Initial : (empty)
+* User logon name : user2
+
+
+👤 User 3
+
+* First name : User
+* Last name : Test3
+* Initial : (empty)
+* User logon name : user3
+
+... until ten
+
+
+
 ---
 
 ## Domain Naming Master
