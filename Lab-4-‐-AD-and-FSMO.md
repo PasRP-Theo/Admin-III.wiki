@@ -29,7 +29,6 @@ The domain controller uses this information to:
 
 It ensures that only authorized users can access certain things in the network by checking login credentials.
 
-<img alt="—Pngtree—modern isometric server illustrated on_6202098(1)" src="https://github.com/user-attachments/assets/2a5c5f99-32f5-4798-ba06-7f241a180a79" />
 
 ---
 
@@ -291,8 +290,20 @@ Without this role, no new objects can be created after pool exhaustion.
 
 ### Procedures
 
-- Stop the PDC Emulator.
-- Change a user's password.
+
+1. On l'a identifié la tantot avec commande ```netdom query fsmo``` et ca nous a renvoyé le ```dc-1601``` pour ```pdc emulator```
+
+2. stopper le 
+
+3. rendez vous sur le poste client promu en controller de domain puis faite un clique droit sur un des utilisateur que vous avez créez
+   par exemple User Test1 et cliquez sur ```Reset Password```
+
+<img width="375" height="419" alt="image" src="https://github.com/user-attachments/assets/4e84e280-bd36-4857-ad57-7949abc67db4" />
+
+4. Changez votre mot de passe moi dans mon cas je choisis ```Unrondin100!``` puis validez le
+
+<img width="316" height="139" alt="image" src="https://github.com/user-attachments/assets/2e2a992e-bfd1-46d9-9f7b-7c721cddd865" />
+
 
 ### Observations
 
