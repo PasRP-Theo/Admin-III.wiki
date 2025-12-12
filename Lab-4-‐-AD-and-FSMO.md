@@ -305,15 +305,15 @@ Without this role, no new objects can be created after pool exhaustion.
 <img width="316" height="139" alt="image" src="https://github.com/user-attachments/assets/2e2a992e-bfd1-46d9-9f7b-7c721cddd865" />
 
 
-### Observations
+### What do you see?
 
-- Slow or impossible propagation.
+When a user’s password is changed while the domain controller holding the FSMO PDC Emulator role is turned off, the propagation of the password change is slow or impossible. The change cannot be immediately propagated to the PDC Emulator as long as it remains offline, which can cause temporary inconsistencies.
 
-Lorsque le mot de passe d’un utilisateur est modifié alors que le contrôleur de domaine détenant le rôle FSMO PDC Emulator est éteint, la propagation du changement vers ce contrôleur de domaine est impossible tant qu’il reste hors ligne. Cela peut entraîner des retards de propagation et ou alors une propagation juste non possible.
+### Why might password changes fail?
 
-- Possible authentication problems.
+Password changes might fail or not be immediately effective because the PDC Emulator is responsible for handling priority password updates and authentication consistency. When this role is unavailable, other domain controllers cannot validate or synchronize password changes correctly, leading to authentication issues.
 
-### Explanation
+### Write down the steps and results observed.
 
 The PDC Emulator manages:
 
@@ -322,6 +322,9 @@ The PDC Emulator manages:
 - NTLM authentication.
 
 Its absence significantly disrupts domain security.
+
+The domain controller DC-1601, which holds the FSMO PDC Emulator role, was turned off. From the secondary domain controller, the password of an existing user was modified using the Active Directory Users and Computers tool.
+The password change was accepted locally, but its propagation could not be guaranteed while the PDC Emulator was offline. This demonstrates the critical role of the PDC Emulator in password management and authentication consistency.
 
 ---
 
