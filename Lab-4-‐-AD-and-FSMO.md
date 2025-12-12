@@ -167,13 +167,13 @@ netdom query fsmo
 <img width="383" height="338" alt="image" src="https://github.com/user-attachments/assets/59b0efd6-77dd-4c6a-9185-b13ca23f564b" />
 <img width="383" height="338" alt="image" src="https://github.com/user-attachments/assets/3c619312-78f7-43c5-9c08-eb8a33819b96" />
 <img width="383" height="338" alt="image" src="https://github.com/user-attachments/assets/e69bfb1a-7679-4acf-8e29-4b4026e4aaca" />
-
+<img width="1078" height="716" alt="image" src="https://github.com/user-attachments/assets/9da27b94-7151-4478-a96a-f3d15ac98bc2" />
+<img width="1078" height="716" alt="image" src="https://github.com/user-attachments/assets/f0910a3d-d116-4b98-b481-06fcea395719" />
 
 
 ### Observations
 
-- Modification impossible.
-- Error message indicating that the schema is inaccessible.
+- Comme nous pouvons le voir on obtient une erreur quand noous souhaiton créer un attribut cela est normal car même si Active Directory est répliqué sur nos contrôleurs de domaine, les modifications du schéma ne peuvent être validées et appliquées que par le contrôleur de domaine qui détient le rôle FSMO Schema Master. Mais comme celui ci est éteint cela est impossible 
 
 ### Explanation
 
