@@ -308,6 +308,9 @@ Without this role, no new objects can be created after pool exhaustion.
 ### Observations
 
 - Slow or impossible propagation.
+
+Lorsque le mot de passe d’un utilisateur est modifié alors que le contrôleur de domaine détenant le rôle FSMO PDC Emulator est éteint, la propagation du changement vers ce contrôleur de domaine est impossible tant qu’il reste hors ligne. Cela peut entraîner des retards de propagation et ou alors une propagation juste non possible.
+
 - Possible authentication problems.
 
 ### Explanation
