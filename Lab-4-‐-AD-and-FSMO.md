@@ -55,7 +55,7 @@ Each role will be tested by simulating a failure as requested in the lab.
 
 ---
 
-# 2. Lab Preparation
+# 2. Promotion poste client en controller domain
 
 To perform the exercises:
 
@@ -411,3 +411,35 @@ RID pool manager         PC-1601.stu1601.lab
 Infrastructure master    DC-1601.stu1601.lab
 ```
 
+# 2 Questions 
+
+1. What are the impacts of each FSMO role crashing?
+
+Schema Master
+Impossible de modifier le schéma Active Directory.
+
+Domain Naming Master
+Impossible d’ajouter ou de supprimer des domaines dans la forêt.
+
+RID Master
+Création d’objets Active Directory limitée ou impossible une fois les RID épuisés.
+
+PDC Emulator
+Problèmes d’authentification, retards de propagation des mots de passe et problèmes de synchronisation de l’heure.
+
+Infrastructure Master
+Références inter-domaines non mises à jour dans une forêt multi-domaines.
+
+2. What strategies could you put in place to minimize these impacts?
+
+Déployer plusieurs contrôleurs de domaine.
+
+Répartir les rôles FSMO entre plusieurs DC.
+
+Mettre en place une supervision des services AD et du DNS.
+
+Maintenir une bonne synchronisation de l’heure.
+
+Documenter et tester régulièrement les procédures de transfert FSMO.
+
+Effectuer des sauvegardes régulières des contrôleurs de domaine.
