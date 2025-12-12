@@ -236,7 +236,7 @@ our model will be like this
 
 ... until ten
 
-
+<img width="427" height="325" alt="image" src="https://github.com/user-attachments/assets/2db3b251-fd35-4ca0-9a45-62bcf2506aa9" />
 
 ---
 
