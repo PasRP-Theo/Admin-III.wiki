@@ -396,3 +396,18 @@ cliquez sur change
 <img width="417" height="438" alt="image" src="https://github.com/user-attachments/assets/0ba7f667-0ca0-4a44-a186-2f0070754c76" />
 
 Le rôle RID (Relative Identifier) a été transféré avec succès. Ce rôle est responsable de l’attribution de plages de RID aux contrôleurs de domaine, afin de garantir l’unicité des identifiants (SID) des objets Active Directory tels que les utilisateurs, groupes et ordinateurs.
+
+Et on fait pareille pour transférer PDC et vous aurez également un message de validation
+
+une fois que c'est fait on peut aller vérifier, pour cela entrez la commande ```netdom query fsmo```
+
+et nous voyons ceci
+
+```bash
+Schema master            DC-1601.stu1601.lab
+Domain naming master     DC-1601.stu1601.lab
+PDC                      PC-1601.stu1601.lab
+RID pool manager         PC-1601.stu1601.lab
+Infrastructure master    DC-1601.stu1601.lab
+```
+
