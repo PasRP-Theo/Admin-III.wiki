@@ -372,21 +372,27 @@ Résultats observés :
 
 # 4. Failover and Role Transfer
 
-Two methods allow transferring FSMO roles to another DC.
+Veillez a allumer vos deux domain controller
 
-## GUI Method (MMC)
+* 🟢 DC-1601 ON
+* 🟢 CLIENT-1601
 
+attendez un peu et une fois que vous etes dans la vm rendez vous sur active directory Users and Computers 
 
-Depending on the role:
+<img width="711" height="442" alt="image" src="https://github.com/user-attachments/assets/e8adbda9-049c-4793-9de9-81ef81d0d1f8" />
 
-**For Schema Master:**
-- Open the Schema Admin console.
-- Operations Master → Change.
+Ensuite, faites un clique droit sur votre domaine cliquez sur Opérations Masters
 
-**For Domain Naming Master:**
-- Active Directory Domains and Trusts.
-- Operations Master → Change.
+<img width="361" height="442" alt="image" src="https://github.com/user-attachments/assets/e97d2cb8-dcbb-4dfc-aa77-4b196b842f6b" />
 
-**For RID, PDC Emulator, Infrastructure:**
-- Active Directory Users and Computers.
-- Operations Master → Change.
+Ensuite vous allez avoi opération Master qui va apparaitre
+
+<img width="375" height="432" alt="image" src="https://github.com/user-attachments/assets/8165ec65-8d12-4526-b5fb-092f866dfe51" />
+
+cliquez sur change 
+
+<img width="716" height="503" alt="image" src="https://github.com/user-attachments/assets/519e220a-ea17-412e-b240-0d4caa7994e0" />
+
+<img width="417" height="438" alt="image" src="https://github.com/user-attachments/assets/0ba7f667-0ca0-4a44-a186-2f0070754c76" />
+
+Le rôle RID (Relative Identifier) a été transféré avec succès. Ce rôle est responsable de l’attribution de plages de RID aux contrôleurs de domaine, afin de garantir l’unicité des identifiants (SID) des objets Active Directory tels que les utilisateurs, groupes et ordinateurs.
