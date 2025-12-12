@@ -180,6 +180,14 @@ If this DC is offline, no schema modifications are allowed.
 
 ---
 
+turn on the dc-1601 again, and once you are in the machine go to the terminal and type ```repadmin /replsummary``` and in our case we get this 
+
+<img width="1268" height="451" alt="image" src="https://github.com/user-attachments/assets/e27c7c23-52c8-493f-a850-367c01dab6a1" />
+
+La commande ```repadmin /replsummary```, exécutée sur le contrôleur de domaine DC-1601, indique des erreurs de réplication. Ces erreurs sont normales et attendues car le contrôleur de domaine a été volontairement arrêté durant les tests FSMO, interrompant temporairement la réplication Active Directory.
+
+---
+
 ## Domain Naming Master
 
 ### Procedures
