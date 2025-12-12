@@ -416,30 +416,30 @@ Infrastructure master    DC-1601.stu1601.lab
 1. What are the impacts of each FSMO role crashing?
 
 Schema Master
-Impossible de modifier le schéma Active Directory.
+Impossible to modify the Active Directory schema.
 
 Domain Naming Master
-Impossible d’ajouter ou de supprimer des domaines dans la forêt.
+Impossible to add or remove domains in the forest.
 
 RID Master
-Création d’objets Active Directory limitée ou impossible une fois les RID épuisés.
+Creation of Active Directory objects is limited or impossible once RIDs are exhausted.
 
 PDC Emulator
-Problèmes d’authentification, retards de propagation des mots de passe et problèmes de synchronisation de l’heure.
+Authentication issues, delays in password propagation, and time synchronization problems.
 
 Infrastructure Master
-Références inter-domaines non mises à jour dans une forêt multi-domaines.
+Inter-domain references not updated in a multi-domain forest.
 
 2. What strategies could you put in place to minimize these impacts?
 
-Déployer plusieurs contrôleurs de domaine.
+Deploy multiple domain controllers.
 
-Répartir les rôles FSMO entre plusieurs DC.
+Distribute FSMO roles across several DCs.
 
-Mettre en place une supervision des services AD et du DNS.
+Set up monitoring for AD and DNS services.
 
-Maintenir une bonne synchronisation de l’heure.
+Maintain good time synchronization.
 
-Documenter et tester régulièrement les procédures de transfert FSMO.
+Document and regularly test FSMO transfer procedures.
 
-Effectuer des sauvegardes régulières des contrôleurs de domaine.
+Perform regular backups of domain controllers.
