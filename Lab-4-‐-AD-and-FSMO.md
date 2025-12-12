@@ -238,6 +238,18 @@ our model will be like this
 
 <img width="427" height="325" alt="image" src="https://github.com/user-attachments/assets/2db3b251-fd35-4ca0-9a45-62bcf2506aa9" />
 
+What do you see?
+
+Nous avons pu créer nos 10 utilisateurs sans rencontré d'erreurs 
+
+Why might new users fail to create?
+
+OUi, la création de nouveau utilisateur peut échouer si le controller domain épuise les RID qu'il a en reserve, il doit dans ce cas demander au RID master, mais comme il est éteint il est impossible d'en obtenir de nouveaux
+
+Write down the steps and results observed 
+
+Le contrôleur de domaine détenant le rôle FSMO RID Master a été arrêté. Depuis le second contrôleur de domaine, dix utilisateurs ont été créés via l’outil Active Directory Users and Computers. La création des utilisateurs s’est déroulée sans erreur, car le contrôleur de domaine disposait encore d’un stock de RID disponible.
+
 ---
 
 ## Domain Naming Master
