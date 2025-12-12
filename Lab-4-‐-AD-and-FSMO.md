@@ -147,8 +147,6 @@ netdom query fsmo
 
 ---
 
-# 3. FSMO Role Testing
-
 ## Schema Master
 
 ### Procedures
