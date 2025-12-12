@@ -173,12 +173,14 @@ netdom query fsmo
 
 ### What do you see?
 
-- Comme nous pouvons le voir on obtient une erreur quand noous souhaiton créer un attribut cela est normal car même si Active Directory est répliqué sur nos contrôleurs de domaine, les modifications du schéma ne peuvent être validées et appliquées que par le contrôleur de domaine qui détient le rôle FSMO Schema Master. Mais comme celui ci est éteint cela est impossible 
+- We get an error message when we try try to create an attribute
 
-### Explanation
+### Why can't schema changes be made?
 
 The AD schema is unique in the forest → only the Schema Master can modify it.  
 If this DC is offline, no schema modifications are allowed.
+
+### Write down the steps and results observed.
 
 ---
 
