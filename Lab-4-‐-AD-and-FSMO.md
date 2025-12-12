@@ -171,7 +171,7 @@ netdom query fsmo
 <img width="1078" height="716" alt="image" src="https://github.com/user-attachments/assets/f0910a3d-d116-4b98-b481-06fcea395719" />
 
 
-### Observations
+### What do you see?
 
 - Comme nous pouvons le voir on obtient une erreur quand noous souhaiton créer un attribut cela est normal car même si Active Directory est répliqué sur nos contrôleurs de domaine, les modifications du schéma ne peuvent être validées et appliquées que par le contrôleur de domaine qui détient le rôle FSMO Schema Master. Mais comme celui ci est éteint cela est impossible 
 
