@@ -332,22 +332,45 @@ The password change was accepted locally, but its propagation could not be guara
 
 ### Procedures
 
-- Stop the Infrastructure Master.
-- Move a user between two domains.
-- Verify references via ADSI Edit.
+* 🔌 Éteins DC-1601
+* 🟢 Laisse l’autre DC allumé
 
-### Observations
+### What do you see ?
 
-- Cross-domain references are no longer updated.
-- Consistency problems in attributes.
+Dans notre environnement, il n’y a qu’un seul domaine Active Directory.
+Lorsque le contrôleur de domaine qui détient le rôle Infrastructure Master est éteint, aucun problème visible n’apparaît.
 
-### Explanation
+Il est impossible de déplacer un utilisateur d’un domaine à un autre, car un seul domaine existe dans la forêt.
 
-The Infrastructure Master maintains cross-domain references.  
-In a multi-domain environment, its absence causes inconsistencies.
+### Why might references to moved objects not be updated correctly ?
 
+Le rôle Infrastructure Master est responsable de la mise à jour des références entre objets appartenant à des domaines différents.
 
-## Infrastructure Master
+Dans une forêt multi-domaines :
+
+* si un utilisateur est déplacé d’un domaine à un autre,
+* les références vers cet utilisateur (groupes, permissions, etc.) doivent être mises à jour.
+
+Si le contrôleur de domaine détenant le rôle Infrastructure Master est éteint :
+
+* ces références peuvent rester obsolètes
+* jusqu’à ce que le rôle soit de nouveau disponible.
+
+Dans un environnement à un seul domaine, ce problème ne peut pas se produire, car il n’existe pas de références inter-domaines.
+
+### Write down the steps and results observed
+
+Étapes réalisées :
+
+* Le contrôleur de domaine DC-1601, qui détient le rôle FSMO Infrastructure Master, a été éteint.
+* Le second contrôleur de domaine est resté allumé.
+* Une tentative d’analyse du déplacement d’un objet entre domaines a été effectuée.
+
+Résultats observés :
+
+* Aucun déplacement d’objet entre domaines n’a été possible.
+* Aucun problème ou incohérence n’a été observé.
+* Ce comportement est normal, car la forêt Active Directory ne contient qu’un seul domaine.
 
 ---
 
