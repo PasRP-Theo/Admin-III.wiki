@@ -32,10 +32,6 @@ It ensures that only authorized users can access certain things in the network b
 
 ---
 
-## The 5 FSMO roles 
-
----
-
 # Introduction
 
 This wiki contains all the observations made during the lab on Active Directory FSMO roles.  
