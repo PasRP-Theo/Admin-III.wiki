@@ -29,6 +29,18 @@ This document describes:
 - SSH access
 - Internet connection
 
+
+
+Sur la vm LibreNMS appuyer sur install, nous n'aurons pas besoin de gui comme avec les vm windows server, pour cela n'utilisez pas les flèches directionnelles comme j'ai fais mais utiliser les lettre pour vous déplacer dans le menu, dans notre cas on presse sur ```I``` (je l'ai compris au bout de 15-20 min ...)
+
+<img width="719" height="402" alt="image" src="https://github.com/user-attachments/assets/f881e9ff-b84b-494e-b679-a463f4cc212e" />
+
+rendez vous sur le shell et faite un ```ping 8.8.8.8``` dans notre cas, ca ne fonctionne pas et ca nous renvoie l'erreur  ```network is unreachable``` pour debug ca, on se rend sur hardware et on vérifie si on a mit le bon bridge
+
+<img width="709" height="295" alt="image" src="https://github.com/user-attachments/assets/cc17a5e7-fcb6-4a33-b46d-9082f2a2d6cb" />
+
+on peut s'apercevoir que c'est le mauvais bridge (migration), on doit changer cela pour avoir le bridge ``vmbr0```
+
 ---
 
 ## 3. LibreNMS Deployment
