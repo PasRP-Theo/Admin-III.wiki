@@ -177,8 +177,7 @@ turn on the dc-1601 again, and once you are in the machine go to the terminal an
 
 <img width="1268" height="451" alt="image" src="https://github.com/user-attachments/assets/e27c7c23-52c8-493f-a850-367c01dab6a1" />
 
-La commande ```repadmin /replsummary```, exécutée sur le contrôleur de domaine DC-1601, indique des erreurs de réplication. Ces erreurs sont normales et attendues car le contrôleur de domaine a été volontairement arrêté durant les tests FSMO, interrompant temporairement la réplication Active Directory.
-
+The command `repadmin /replsummary`, executed on the domain controller DC-1601, reports replication errors. These errors are normal and expected because the domain controller was intentionally shut down during the FSMO tests, temporarily interrupting Active Directory replication.
 
 ## RID Master
 
@@ -233,16 +232,15 @@ our model will be like this
 
 What do you see?
 
-Nous avons pu créer nos 10 utilisateurs sans rencontré d'erreurs 
+We have been able to create our 10 users without any errors 
 
 Why might new users fail to create?
 
-OUi, la création de nouveau utilisateur peut échouer si le controller domain épuise les RID qu'il a en reserve, il doit dans ce cas demander au RID master, mais comme il est éteint il est impossible d'en obtenir de nouveaux
+Yes, creating new users may fail if the domain controller exhausts its pool of reserved RIDs. In this case, it must request more from the RID Master, but since it is offline, it is impossible to obtain new ones.
 
 Write down the steps and results observed 
 
-Le contrôleur de domaine détenant le rôle FSMO RID Master a été arrêté. Depuis le second contrôleur de domaine, dix utilisateurs ont été créés via l’outil Active Directory Users and Computers. La création des utilisateurs s’est déroulée sans erreur, car le contrôleur de domaine disposait encore d’un stock de RID disponible.
-
+The domain controller holding the RID Master FSMO role was shut down. From the second domain controller, ten users were created using the Active Directory Users and Computers tool. The creation of the users proceeded without errors because the domain controller still had a pool of RIDs available.
 ---
 
 ## Domain Naming Master
@@ -287,16 +285,15 @@ Without this role, no new objects can be created after pool exhaustion.
 ### Procedures
 
 
-1. On l'a identifié la tantot avec commande ```netdom query fsmo``` et ca nous a renvoyé le ```dc-1601``` pour ```pdc emulator```
+1. We identified it earlier with the command `netdom query fsmo` and it returned `dc-1601` on `pdc emulator`
 
-2. stopper le 
+2. Stop it 
 
-3. rendez vous sur le poste client promu en controller de domain puis faite un clique droit sur un des utilisateur que vous avez créez
-   par exemple User Test1 et cliquez sur ```Reset Password```
+3. Go to the client machine promoted to domain controller, then right-click on one of the users you created (for example User Test1) and click on `Reset Password`
 
 <img width="375" height="419" alt="image" src="https://github.com/user-attachments/assets/4e84e280-bd36-4857-ad57-7949abc67db4" />
 
-4. Changez votre mot de passe moi dans mon cas je choisis ```Unrondin100!``` puis validez le
+4. Change the password (```Unrondin100!``` in our case) then save it.
 
 <img width="316" height="139" alt="image" src="https://github.com/user-attachments/assets/2e2a992e-bfd1-46d9-9f7b-7c721cddd865" />
 
@@ -328,80 +325,86 @@ The password change was accepted locally, but its propagation could not be guara
 
 ### Procedures
 
-* 🔌 Éteins DC-1601
-* 🟢 Laisse l’autre DC allumé
+* Turn off DC-1601
+* Keep the other DC running
 
 ### What do you see ?
 
-Dans notre environnement, il n’y a qu’un seul domaine Active Directory.
-Lorsque le contrôleur de domaine qui détient le rôle Infrastructure Master est éteint, aucun problème visible n’apparaît.
+In our environment, there is only one Active Directory domain.
+When the domain controller holding the Infrastructure Master role is shut down, no visible issues appear.
 
-Il est impossible de déplacer un utilisateur d’un domaine à un autre, car un seul domaine existe dans la forêt.
+It is impossible to move a user from one domain to another because only one domain exists in the forest
 
 ### Why might references to moved objects not be updated correctly ?
 
-Le rôle Infrastructure Master est responsable de la mise à jour des références entre objets appartenant à des domaines différents.
+The **Infrastructure Master** role is responsible for updating references between objects belonging to different domains.
 
-Dans une forêt multi-domaines :
+In a multi-domain forest:
 
-* si un utilisateur est déplacé d’un domaine à un autre,
-* les références vers cet utilisateur (groupes, permissions, etc.) doivent être mises à jour.
+- if a user is moved from one domain to another,
 
-Si le contrôleur de domaine détenant le rôle Infrastructure Master est éteint :
+- references to this user (groups, permissions, etc.) must be updated.
 
-* ces références peuvent rester obsolètes
-* jusqu’à ce que le rôle soit de nouveau disponible.
+If the domain controller holding the Infrastructure Master role is shut down:
 
-Dans un environnement à un seul domaine, ce problème ne peut pas se produire, car il n’existe pas de références inter-domaines.
+- these references may remain obsolete
+
+- until the role is available again.
+
+In a single-domain environment, this issue cannot occur because cross-domain references do not exist.
 
 ### Write down the steps and results observed
 
-Étapes réalisées :
+**Steps performed:**
 
-* Le contrôleur de domaine DC-1601, qui détient le rôle FSMO Infrastructure Master, a été éteint.
-* Le second contrôleur de domaine est resté allumé.
-* Une tentative d’analyse du déplacement d’un objet entre domaines a été effectuée.
+- The domain controller DC-1601, holding the Infrastructure Master FSMO role, was shut down.
 
-Résultats observés :
+- The second domain controller remained online.
 
-* Aucun déplacement d’objet entre domaines n’a été possible.
-* Aucun problème ou incohérence n’a été observé.
-* Ce comportement est normal, car la forêt Active Directory ne contient qu’un seul domaine.
+- An attempt was made to analyze moving an object between domains.
 
+**Observed results:**
+
+- Moving an object between domains was not possible.
+
+- No issues or inconsistencies were observed.
+
+- This behavior is normal, as the Active Directory forest contains only a single domain.
 ---
 
 # 4. Failover and Role Transfer
 
-Veillez a allumer vos deux domain controller
+Make sure to turn on both of your domain controllers:
 
-* 🟢 DC-1601 ON
-* 🟢 CLIENT-1601
+- DC-1601 ON
 
-attendez un peu et une fois que vous etes dans la vm rendez vous sur active directory Users and Computers 
+- CLIENT-1601
+
+Wait a moment, and once you are inside the VM, go to Active Directory Users and Computers.
 
 <img width="711" height="442" alt="image" src="https://github.com/user-attachments/assets/e8adbda9-049c-4793-9de9-81ef81d0d1f8" />
 
-Ensuite, faites un clique droit sur votre domaine cliquez sur Opérations Masters
+Then, right click on your domain and then click on `Operations Masters`
 
 <img width="361" height="442" alt="image" src="https://github.com/user-attachments/assets/e97d2cb8-dcbb-4dfc-aa77-4b196b842f6b" />
 
-Ensuite vous allez avoi opération Master qui va apparaitre
+Then, `Operations Masters` should appear on your screen.
 
 <img width="375" height="432" alt="image" src="https://github.com/user-attachments/assets/8165ec65-8d12-4526-b5fb-092f866dfe51" />
 
-cliquez sur change 
+Click on `change`
 
 <img width="716" height="503" alt="image" src="https://github.com/user-attachments/assets/519e220a-ea17-412e-b240-0d4caa7994e0" />
 
 <img width="417" height="438" alt="image" src="https://github.com/user-attachments/assets/0ba7f667-0ca0-4a44-a186-2f0070754c76" />
 
-Le rôle RID (Relative Identifier) a été transféré avec succès. Ce rôle est responsable de l’attribution de plages de RID aux contrôleurs de domaine, afin de garantir l’unicité des identifiants (SID) des objets Active Directory tels que les utilisateurs, groupes et ordinateurs.
+The RID (Relative Identifier) role has been successfully transferred. This role is responsible for assigning RID pools to domain controllers to ensure the uniqueness of security identifiers (SIDs) for Active Directory objects such as users, groups, and computers.
 
-Et on fait pareille pour transférer PDC et vous aurez également un message de validation
+We do the same to transfer the PDC, and you will also receive a validation message.
 
-une fois que c'est fait on peut aller vérifier, pour cela entrez la commande ```netdom query fsmo```
+Once that is done, we can verify it. To do so, enter the command `netdom query fsmo`
 
-et nous voyons ceci
+and we can see this:
 
 ```bash
 Schema master            DC-1601.stu1601.lab
@@ -411,35 +414,35 @@ RID pool manager         PC-1601.stu1601.lab
 Infrastructure master    DC-1601.stu1601.lab
 ```
 
-# 2 Questions 
+# 3. Questions : 
 
-1. What are the impacts of each FSMO role crashing?
+### 1. What are the impacts of each FSMO role crashing?
 
-Schema Master
+#### Schema Master
 Impossible to modify the Active Directory schema.
 
-Domain Naming Master
+#### Domain Naming Master
 Impossible to add or remove domains in the forest.
 
-RID Master
+#### RID Master
 Creation of Active Directory objects is limited or impossible once RIDs are exhausted.
 
-PDC Emulator
+#### PDC Emulator
 Authentication issues, delays in password propagation, and time synchronization problems.
 
-Infrastructure Master
+#### Infrastructure Master
 Inter-domain references not updated in a multi-domain forest.
 
-2. What strategies could you put in place to minimize these impacts?
+### 2. What strategies could you put in place to minimize these impacts?
 
-Deploy multiple domain controllers.
+- Deploy multiple domain controllers.
 
-Distribute FSMO roles across several DCs.
+- Distribute FSMO roles across several DCs.
 
-Set up monitoring for AD and DNS services.
+- Set up monitoring for AD and DNS services.
 
-Maintain good time synchronization.
+- Maintain good time synchronization.
 
-Document and regularly test FSMO transfer procedures.
+- Document and regularly test FSMO transfer procedures.
 
-Perform regular backups of domain controllers.
+- Perform regular backups of domain controllers.
