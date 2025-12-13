@@ -230,15 +230,15 @@ our model will be like this
 
 <img width="427" height="325" alt="image" src="https://github.com/user-attachments/assets/2db3b251-fd35-4ca0-9a45-62bcf2506aa9" />
 
-What do you see?
+#### What do you see?
 
 We have been able to create our 10 users without any errors 
 
-Why might new users fail to create?
+#### Why might new users fail to create?
 
 Yes, creating new users may fail if the domain controller exhausts its pool of reserved RIDs. In this case, it must request more from the RID Master, but since it is offline, it is impossible to obtain new ones.
 
-Write down the steps and results observed 
+#### Write down the steps and results observed 
 
 The domain controller holding the RID Master FSMO role was shut down. From the second domain controller, ten users were created using the Active Directory Users and Computers tool. The creation of the users proceeded without errors because the domain controller still had a pool of RIDs available.
 ---
@@ -275,8 +275,8 @@ This role manages the addition and removal of domains → the forest cannot evol
 
 ### Explanation
 
-Each DC must request a RID pool from the RID Master.  
-Without this role, no new objects can be created after pool exhaustion.
+- Each DC must request a RID pool from the RID Master.  
+- Without this role, no new objects can be created after pool exhaustion.
 
 ---
 
