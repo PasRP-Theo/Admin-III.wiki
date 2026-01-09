@@ -24,15 +24,15 @@ This practical exercise serves as the foundation for gradually building a comple
 
 Legend:
 
-Fwnu0001: first firewall, protects the internet connection from the internal network
-hyp-01: Physical host containing the entire virtualized infrastructure.
-stuWan: Intermediate WAN network used for secure communication through the firewall.
-fwns1601: Secondary firewall securing the network segment for virtual machines and management.
-stuVmNet: Network segment dedicated to virtual machines.
-stuMgm: Management network used for administrative operations.
-jmps1601: Jump Server providing secure remote administration of the infrastructure.(the blue device)
-hyps1601: Hypervisor hosting virtual machines. 
-VM: Virtual machines deployed on the hypervisor and connected to the stuVmNet network.
+Fwnu0001: first firewall, protects the internet connection from the internal network  
+hyp-01: Physical host containing the entire virtualized infrastructure.  
+stuWan: Intermediate WAN network used for secure communication through the firewall.  
+fwns1601: Secondary firewall securing the network segment for virtual machines and management.  
+stuVmNet: Network segment dedicated to virtual machines.  
+stuMgm: Management network used for administrative operations.  
+jmps1601: Jump Server providing secure remote administration of the infrastructure.(the blue device)  
+hyps1601: Hypervisor hosting virtual machines.   
+VM: Virtual machines deployed on the hypervisor and connected to the stuVmNet network.  
 
 ### Addressing Plan
 
