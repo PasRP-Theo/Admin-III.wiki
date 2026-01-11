@@ -125,7 +125,7 @@ Indispensables pour la performance et la détection du matériel :
 
 ---
 
-## 4. Les 5 Rôles FSMO (Maîtres d'Opérations)
+## 4. Les 5 Rôles FSMO (Flexible Single Master Operations)
 
 | Rôle | Portée | Fonction Principale | Impact en cas de Panne |
 | :--- | :--- | :--- | :--- |
