@@ -73,39 +73,78 @@ LVM est un système de gestion du stockage sous Linux, qui permet de regrouper p
 
 ---
 
-## Définitions : 
+# Aide-Mémoire : Administration Système & Réseaux
 
-1. Infrastructure & Virtualisation (Proxmox & pfSense)
-• Hyperviseur (Proxmox VE) : Système bare-metal gérant les VMs ; permet l'interconnexion réseau via des Linux Bridges  
-• Linux Bridge : Commutateur virtuel ; doit être configuré en "VLAN Aware" pour supporter la segmentation (tags VLAN)  
-• Réseaux Dédiés : Séparation physique/logique des trafics : vmnets (VMs), mig (Migration), et san (Stockage)  
-• pfSense (Pare-feu) : Assure le routage et la sécurité. L'assignation des interfaces se fait via les adresses MAC identifiées sur l'hyperviseur  
-• Règle DHCP pfSense : Ne jamais activer le DHCP lors de la config CLI initiale ; le faire uniquement via l'interface Web sur le VLAN dédié 
-• Configuration VLAN : Création d'une interface virtuelle (Tag 220) sur pfSense + Règle pare-feu "Pass All" pour autoriser le trafic  
-2. Stockage & Clustering
-• Cluster Proxmox : Regroupement de nœuds gérés centralement ; une fois créé, il est difficilement modifiable sans réinstallation  
-• SAN (iSCSI) : Stockage réseau niveau bloc. Nécessite un MTU 9000 (Jumbo Frames) sur le pont réseau pour la performance  
-• Stockage Partagé (LVM Shared) : Volume LVM créé sur l'iSCSI ; l'option "Shared" est impérative pour permettre la migration sans copie de disque  
-• Migration à chaud (Live Migration) : Déplace la VM active (RAM) d'un nœud à l'autre sans interruption de service (le disque reste sur le SAN)  
-• ZFS vs LVM : ZFS offre RAID/Compression/Intégrité (utilisé pour le boot/local) ; LVM est plus standard et léger (utilisé sur le SAN)  
-3. Active Directory : Théorie & Contrôleur de Domaine
-• Contrôleur de Domaine (DC) : Serveur exécutant le rôle AD DS, responsable du cycle de vie de la sécurité (Authentification & Autorisation)  
-• Authentification vs Autorisation : L'authentification vérifie l'identité (via Kerberos) ; l'autorisation vérifie les accès (via les ACLs)  
-• Global Catalog (GC) : Réplique partielle (lecture seule) de tous les objets de la forêt ; vital pour les recherches et les logons multi-domaines  
-• Modèle Multi-Maître : Tout DC peut initier un changement qui sera répliqué aux autres (sauf pour les rôles FSMO)  
-• Pilotes VirtIO (Windows) : Indispensables sur Proxmox. vioscsi pour voir le disque à l'install, NetKVM pour le réseau après l'install  
-• GPO (Stratégie de groupe) : Configuration centralisée (Mots de passe, RDP, NTP) appliquée aux OUs (Unités d'Organisation)  
-4. Les 5 Rôles FSMO (Maîtres d'Opérations)
-• Schema Master (Forêt) : Unique maître en écriture de la structure AD (classes/attributs). Panne = Impossible de modifier le schéma  
-• Domain Naming Master (Forêt) : Unique maître pour ajouter/supprimer des domaines. Panne = Création de domaine impossible  
-• RID Master (Domaine) : Alloue des pools d'identifiants (RIDs) aux DC. Panne = Création d'objets échoue une fois le pool local vide  
-• PDC Emulator (Domaine) : Source de temps (NTP), cible prioritaire des GPO, gère les mots de passe urgents. Panne = Dérive horaire, délai de m.à.j mot de passe  
-• Infrastructure Master (Domaine) : Gère les références inter-domaines (fantômes). Panne = Groupes avec membres d'autres domaines incorrects  
-• Contrainte IM : Ne pas placer l'Infrastructure Master sur un serveur GC (sauf si tous les DC sont GC) pour éviter les conflits de références  
-5. Procédures Critiques & SNMP
-• Transfert FSMO : Via PowerShell : Move-ADDirectoryServerOperationMasterRole -Identity <Cible> -OperationMasterRole <Role>  
-• Option -Force : Utilisée uniquement pour saisir (seize) un rôle si le détenteur original est définitivement hors service  
-• SNMP : Protocole de surveillance. Nécessite l'installation de l'agent snmpd sur les hôtes et sa configuration (écoute IP + communauté)  
-• LibreNMS : Solution de monitoring (Stack Web Nginx/PHP/MariaDB) qui découvre l'infra via SNMP  
+## 1. Infrastructure & Virtualisation (Proxmox & pfSense)
+
+*   **Hyperviseur (Proxmox VE)** : Système *bare-metal* gérant les machines virtuelles (VMs). Il permet l'interconnexion réseau via des *Linux Bridges*.
+*   **Linux Bridge** : Commutateur virtuel. Il est impératif de le configurer en mode **"VLAN Aware"** pour supporter la segmentation (tags VLAN).
+*   **Réseaux Dédiés** : Séparation physique ou logique des trafics critiques :
+    *   `vmnets` (Trafic des VMs)
+    *   `mig` (Réseau de migration)
+    *   `san` (Réseau de stockage)
+*   **pfSense (Pare-feu)** : Assure le routage et la sécurité.
+    *   *Astuce* : L'assignation des interfaces se fait en identifiant les adresses MAC visibles sur l'hyperviseur.
+*   **Configuration VLAN** : Création d'une interface virtuelle (ex: Tag 220) sur pfSense + ajout d'une règle pare-feu **"Pass All"** pour autoriser le trafic initialement.
+
+>  **Attention DHCP** : Ne jamais activer le DHCP lors de la configuration CLI (console) initiale de pfSense. Configurez-le uniquement via l'interface Web sur le VLAN dédié.
+
+---
+
+## 2. Stockage & Clustering
+
+*   **Cluster Proxmox** : Regroupement de nœuds gérés de manière centralisée.
+    *   *Note* : Une fois créé, il est difficilement modifiable sans réinstallation complète.
+*   **SAN (iSCSI)** : Stockage réseau au niveau bloc.
+    *   **Performance** : Nécessite un **MTU 9000** (Jumbo Frames) sur le pont réseau pour optimiser les transferts.
+*   **Stockage Partagé (LVM Shared)** : Volume LVM créé sur l'iSCSI.
+    *   L'option **"Shared"** est impérative pour permettre la migration sans copie de disque.
+*   **Migration à chaud (Live Migration)** : Déplacement de la VM active (RAM) d'un nœud à l'autre sans interruption de service (le disque restant fixe sur le SAN).
+
+| Technologie | Usage recommandé | Avantages |
+| :--- | :--- | :--- |
+| **ZFS** | Boot / Stockage Local | RAID logiciel, Compression, Intégrité des données. |
+| **LVM** | SAN / Stockage Partagé | Standard Linux, plus léger, idéal pour le stockage partagé. |
+
+---
+
+## 3. Active Directory : Théorie & Contrôleur de Domaine
+
+*   **Contrôleur de Domaine (DC)** : Serveur exécutant le rôle **AD DS**, responsable du cycle de vie de la sécurité.
+*   **Authentification vs Autorisation** :
+    *   *Authentification* : Vérifie l'identité (via le protocole **Kerberos**).
+    *   *Autorisation* : Vérifie les accès aux ressources (via les **ACLs**).
+*   **Global Catalog (GC)** : Réplique partielle (lecture seule) de *tous* les objets de la forêt. Vital pour les recherches et les authentifications multi-domaines.
+*   **Modèle Multi-Maître** : Tout DC peut initier un changement qui sera répliqué aux autres (exception faite des rôles FSMO).
+*   **GPO (Stratégie de groupe)** : Configuration centralisée (Mots de passe, RDP, NTP) appliquée aux OUs (Unités d'Organisation).
+
+### Pilotes VirtIO (Windows sur Proxmox)
+Indispensables pour la performance et la détection du matériel :
+*   `vioscsi` : Nécessaire à l'installation pour voir le disque dur.
+*   `NetKVM` : Nécessaire après l'installation pour la connectivité réseau.
+
+---
+
+## 4. Les 5 Rôles FSMO (Maîtres d'Opérations)
+
+| Rôle | Portée | Fonction Principale | Impact en cas de Panne |
+| :--- | :--- | :--- | :--- |
+| **Schema Master** | Forêt | Unique maître en écriture de la structure AD (classes/attributs). | Impossible de modifier le schéma (ex: installer Exchange). |
+| **Domain Naming** | Forêt | Unique maître pour ajouter/supprimer des domaines. | Impossible de créer ou supprimer un domaine. |
+| **RID Master** | Domaine | Alloue des pools d'identifiants (RIDs) aux DC. | La création d'objets échoue une fois le pool local vide. |
+| **PDC Emulator** | Domaine | Source de temps (NTP), cible prioritaire GPO, gestion m.d.p urgents. | Dérive horaire, délai de mise à jour des mots de passe. |
+| **Infrastructure** | Domaine | Gère les références inter-domaines (fantômes). | Les groupes contenant des membres d'autres domaines deviennent incorrects. |
+
+> **Contrainte Infrastructure Master** : Ne pas placer ce rôle sur un serveur qui est aussi **Global Catalog (GC)**, sauf si *tous* les DC sont GC. Cela évite les conflits de références.
+
+---
+
+## 5. Procédures Critiques & Surveillance
+
+### Transfert des rôles FSMO
+Se fait via PowerShell.
+```powershell
+Move-ADDirectoryServerOperationMasterRole -Identity <Cible> -OperationMasterRole <Role>
+
 
 Ce texte reformulé, corrigé et structuré peut être utilisé directement dans un wiki technique ou une documentation d'administration réseau.
