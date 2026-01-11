@@ -130,6 +130,13 @@ Indispensables pour la performance et la détection du matériel :
 
 ## 4. Les 5 Rôles FSMO (Flexible Single Master Operations)
 
+Les rôles FSMO (Flexibel Single Master Operation) sont des rôles spéciaux dans Active Directory (AD) qui doivent être détenus par un seul contrôleur de domain (DC) à la fois afind 'éviter des conflits lors de certaines opération critiques
+
+Active directory est "multi-maître" 
+
+Plusieurs controleurs de domaine peuvent faire des modifications sur l'annaure en même temps. 
+Sauf pour certaines tâches qu necessitent un maitre unique c'est exactlement le but des rôles FSMO
+
 | Rôle | Portée | Fonction Principale | Impact en cas de Panne |
 | :--- | :--- | :--- | :--- |
 | **Schema Master** | Forêt | Unique maître en écriture de la structure AD (classes/attributs). | Impossible de modifier le schéma (ex: installer Exchange). |
