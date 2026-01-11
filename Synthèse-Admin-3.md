@@ -22,6 +22,8 @@ Un hyperviseur est un logiciel ou firmware qui permet de créer, gérer et exéc
 - Les ressources sont gérées via l'OS, ce qui peut introduire une légère latence et diminuer l'efficacité.
 - Utilisé surtout sur des postes de travail ou pour le développement.
 
+<img width="669" height="456" alt="image" src="https://github.com/user-attachments/assets/7e424ff4-838c-496e-ab51-01991fd3da08" />
+
 ## VirtIO
 
 Dans une VM, le matériel réel n'est pas visible. Le matériel présenté (ex. contrôleur disque, carte réseau) nécessite des drivers spécifiques (ex. VirtIO pour Windows). Contrairement à un PC physique, Windows ne reconnaît pas automatiquement les disques VirtIO. Il est donc obligatoire d’installer les drivers pour accéder au disque virtuel.
