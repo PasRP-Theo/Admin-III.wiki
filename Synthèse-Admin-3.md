@@ -14,13 +14,14 @@ Un hyperviseur est un logiciel ou firmware qui permet de créer, gérer et exéc
 - S'installe directement sur le matériel, sans système d'exploitation hôte.
 - Accès direct au CPU, RAM, et stockage, ce qui optimise les performances et la sécurité des VM.
 - Utilisé principalement dans les environnements professionnels ou datacenters.
-- Exemples : Proxmox, VMware ESXi, KVM.
+- Exemples : Proxmox, ESXi, KVM.
 
 ### Type 2 (Hosted)
 
 - S'installe comme une application sur un système d'exploitation pré-existant.
 - Les ressources sont gérées via l'OS, ce qui peut introduire une légère latence et diminuer l'efficacité.
 - Utilisé surtout sur des postes de travail ou pour le développement.
+- Exemple : VMware Workstation
 
 <img width="669" height="456" alt="image" src="https://github.com/user-attachments/assets/7e424ff4-838c-496e-ab51-01991fd3da08" />
 
