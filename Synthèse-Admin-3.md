@@ -147,6 +147,20 @@ Sauf pour certaines tâches qu necessitent un maitre unique c'est exactlement le
 
 > **Contrainte Infrastructure Master** : Ne pas placer ce rôle sur un serveur qui est aussi **Global Catalog (GC)**, sauf si *tous* les DC sont GC. Cela évite les conflits de références.
 
+PDC Emulateur (Primary Domain Controller Emulator)
+
+c'est en pratique le plus important il s'occupe de 
+
+* la référence de temps
+* la gestion des mots de passes
+* la gestion des verrouillages de comptes
+
+Il veille a ce que le controlleur de domaine DC et les postes client aient une heure synchronisé, pour que Kerberose puisse fonctionner correctement
+
+Lorsqu'un utilisateur s'authentifie sur un poste dans le domaine Active directory, il saisit son login et son mot de passe, puis il reçoit un ticket kerberos qui lui accorde un accès temporaire
+
+ce ticket contient une heure de début et une heure de fin ce qui permet de se proteger des attaque comme le replay attack 
+
 ---
 
 ## 5. Procédures Critiques & Surveillance
