@@ -347,9 +347,7 @@ vous devriez voir le nom de votre gpo (note vous devez surement scroller pour le
 
 <img width="714" height="436" alt="image" src="https://github.com/user-attachments/assets/e5561106-b129-48e8-a49e-9fda36bf3b1d" />
 
-
 ***
-
 
 Q2 ```comment migrer le FSMO PDC```
 
@@ -380,3 +378,8 @@ rendez vous sur l'onglet PDC puis cliquez sur change
 si vous retaper netdom query fsmo sur le terminal vous verrez que ca a changé et que ca a bien migrer ! 
 
 <img width="425" height="146" alt="image" src="https://github.com/user-attachments/assets/7995b13f-80ce-4e2d-90f8-20e6d78319ec" />
+
+***
+
+Q3. ```ajouter un controlleur de domain (DC) dans active directory
+
