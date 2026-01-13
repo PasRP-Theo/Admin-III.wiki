@@ -291,3 +291,17 @@ A **Group Policy Object (GPO)** is a set of rules applied automatically to users
 * DC static IP: `10.21.0.101`
 * Server and client on **separate subnets**
 * Virtio drivers installed
+
+Comment ajotuer une ou
+<img width="591" height="373" alt="image" src="https://github.com/user-attachments/assets/3e58ab17-a468-40b1-97e0-584e44414d2b" />
+
+ADD user
+<img width="644" height="601" alt="image" src="https://github.com/user-attachments/assets/c839dce4-9e9b-4c89-887e-57da38fe7f56" />
+<img width="605" height="364" alt="image" src="https://github.com/user-attachments/assets/f7e77f1a-e6f1-416b-af35-ee0f14737279" />
+<img width="388" height="336" alt="image" src="https://github.com/user-attachments/assets/c793c95c-13b5-4463-b603-5f751b3f4cfe" />
+<img width="385" height="332" alt="image" src="https://github.com/user-attachments/assets/ef17680d-4e23-45f3-9e92-e025e7ca5771" />
+<img width="600" height="591" alt="image" src="https://github.com/user-attachments/assets/afc1dce5-ede2-4a1f-9db0-af3b3a0cd661" />
+
+
+
+
