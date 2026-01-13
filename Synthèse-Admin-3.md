@@ -437,5 +437,20 @@ le nœud qui rejoint le cluster doit être sans VM ni configuration importante, 
 
 Q6 ```Ajouter une san```
 
-Il faut ajouter ISCSI avec portail qui indique l'ip de la SAN dans notre cas ```10.250.0.204```
+1) **Ajouter la cible iSCSI**
+- Aller dans : `Datacenter → Storage → Add → iSCSI`
+- Renseigner :
+  - **Portal** : `10.250.0.204` (IP du SAN)
+- Activer le stockage sur les deux nœuds du cluster (si cluster).
 
+2) **Créer le stockage LVM sur iSCSI**
+Une fois la cible iSCSI détectée, on ajoute un stockage de type **LVM** :
+- Aller dans : `Datacenter → Storage → Add → LVM`
+- Sélectionner le volume iSCSI détecté (LUN)
+- Donner un nom au stockage (ex : `vmdata`)
+- Choisir le contenu autorisé : `Disk image
+puis il faut ajouter LVM 
+
+Le SAN est maintenant intégré : Proxmox peut stocker les disques des VM sur ce stockage partagé, ce qui permet notamment la migration et la haute disponibilité dans un cluster.
+
+Pour rappel iscsi est un protocol qui permet a une san de présenter un volume, qui sera une LUN que le serveur percevra comme un disque, l'initator dans notre cas est ... et le target est le volume
