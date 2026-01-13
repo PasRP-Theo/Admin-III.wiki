@@ -302,6 +302,12 @@ ADD user
 <img width="385" height="332" alt="image" src="https://github.com/user-attachments/assets/ef17680d-4e23-45f3-9e92-e025e7ca5771" />
 <img width="600" height="591" alt="image" src="https://github.com/user-attachments/assets/afc1dce5-ede2-4a1f-9db0-af3b3a0cd661" />
 
+Ajouyer un domain controleur
 
+L'ajout d'un deuxième contrôleur de domaine est essentiel pour la redondance. Voici les exigences clés pour garantir une intégration réussie :
 
-
+Exigence d'adresse IP statique : un contrôleur de domaine doit toujours disposer d'une adresse IP statique . L'utilisation du protocole DHCP pour un contrôleur de domaine n'est pas prise en charge, car elle entraînerait des échecs de résolution DNS pour le reste du domaine.
+Installation du rôle : Avant de promouvoir le serveur, vous devez installer le rôle Services de domaine Active Directory (AD DS) ainsi que les outils de gestion nécessaires via le Gestionnaire de serveur ou PowerShell.
+Configuration DNS pour l'intégration : Lors de l'intégration à un domaine existant, la carte réseau du nouveau serveur doit pointer vers le contrôleur de domaine existant comme serveur DNS principal. Cela permet au nouveau serveur de localiser les enregistrements SRV du domaine et de contacter la forêt existante.
+Contraintes de version (niveaux fonctionnels) : Pour ajouter un nouveau contrôleur de domaine, sa version de Windows Server doit être égale ou supérieure au niveau fonctionnel actuel de la forêt . Par exemple, si votre forêt est configurée au niveau fonctionnel « Windows Server 2025 », vous ne pouvez pas ajouter un contrôleur de domaine exécutant Windows Server 2022. En revanche, vous pouvez toujours ajouter une version plus récente à une forêt plus ancienne.
+Conseil de pro : Après la promotion, n'oubliez pas de modifier les paramètres DNS du nouveau DC afin qu'il pointe vers lui-même (127.0.0.1) comme DNS principal et l'autre DC comme secondaire pour une résolution optimale.
