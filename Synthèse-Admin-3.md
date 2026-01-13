@@ -167,8 +167,68 @@ ce ticket contient une heure de début et une heure de fin ce qui permet de se p
 
 ### Transfert des rôles FSMO
 Se fait via PowerShell.
-```powershell
+powershell
 Move-ADDirectoryServerOperationMasterRole -Identity <Cible> -OperationMasterRole <Role>
 
 
+## gpo
+pour cette qestion (image 1), 
+
+
+sur le service manager, sur le dashboard en haut a gauche appuyez sur 
+tool
+ Group Policy Managment (image 2)
+
+déplier le folder Doamins et faite un clique droit sur le domaine stu1601.lab puis cliquer sur 
+Create a GPO in this domain, and Link it here ...
+
+
+
+Donner un nom clair et concis a votre nom de gpo et pour 
+Source Starter GPO :
+ vous pouvez le laissez en 
+none
+
+
+une fois créer vous le verrez lorsque vous vous rendez dans 
+Linked Group POlicy Objects
+ (dans stu1601.lab)
+
+faites un clique droit puis 
+edit
+
+
+ensuite rendez vous dans 
+Computer Configuration --> Windows Settings --> Security Settings --> Password Policy
+
+
+vous appliquer les différent règle qui doivent s'appliquer au mot de passe (longueur minimum, longueur max, etc ...)
+
+à noter que l'age du mot de passe corresond a une période pendant laquelle le mot de passe reste valide (age min combien de temps attendre avant de changer le mdp et age max le temps maximum pour laquel il reste valable)
+
+
+entrez en cmd puis entrez la commande 
+gpupdate /force
+
+
+
+sur la machine client par exemple (client-1601) entrez la commande 
+gpresult -r
+ vous devriez voir le nom de votre gpo (note vous devez surement scroller pour le voir donc si vous voyez N/A ne vous inquiétez pas c'est surement plus haut dans une autre section Applied Group Policy Object) 
+
+
+
+<img width="716" height="471" alt="image" src="https://github.com/user-attachments/assets/a322b70d-fc02-48f2-86a2-be61ab8f8a96" />
+
+
+<img width="716" height="471" alt="image2" src="https://github.com/user-attachments/assets/6827ebbd-c407-41be-9911-7e5a85d8b275" />
+
+
+<img width="716" height="471" alt="image3" src="https://github.com/user-attachments/assets/a6dee2b3-38b2-485e-8147-a5b0a7655940" />
+
+
+<img width="748" height="544" alt="image4" src="https://github.com/user-attachments/assets/28aa81a7-32a7-4c65-9e8f-e860e34da516" />
+
+
 Ce texte reformulé, corrigé et structuré peut être utilisé directement dans un wiki technique ou une documentation d'administration réseau.
+
