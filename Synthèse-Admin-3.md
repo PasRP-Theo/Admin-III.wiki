@@ -216,16 +216,13 @@ sur le service manager, sur le dashboard en haut a gauche appuyez sur
 tool
  Group Policy Managment (image 2)
 
-déplier le folder Doamins et faite un clique droit sur le domaine stu1601.lab puis cliquer sur 
+déplier le folder Domains et faite un clique droit sur le domaine stu1601.lab puis cliquer sur 
 Create a GPO in this domain, and Link it here ...
-
-
 
 Donner un nom clair et concis a votre nom de gpo et pour 
 Source Starter GPO :
  vous pouvez le laissez en 
 none
-
 
 une fois créer vous le verrez lorsque vous vous rendez dans 
 Linked Group POlicy Objects
@@ -302,3 +299,50 @@ si vous retaper netdom query fsmo sur le terminal vous verrez que ca a changé e
 
 Ce texte reformulé, corrigé et structuré peut être utilisé directement dans un wiki technique ou une documentation d'administration réseau.
 
+# Questions
+
+Q1. ```Créer un gpm avec des critères de mots de passes précis```
+
+sur le service manager, sur le dashboard en haut a gauche appuyez sur ```tool```
+
+déplier le folder Doamins et faite un clique droit sur le domaine stu1601.lab puis cliquer sur 
+
+```Create a GPO in this domain, and Link it here ...```
+
+<img width="716" height="471" alt="image" src="https://github.com/user-attachments/assets/f5e756d0-0c31-4cca-a527-95b6aeb6c803" />
+
+Donner un nom clair et concis a votre nom de gpo et pour ```Source Starter GPO :```
+vous pouvez le laissez en ```none```
+
+une fois créer vous le verrez lorsque vous vous rendez dans 
+
+```Linked Group POlicy Objects```   (dans stu1601.lab)
+
+faites un clique droit puis 
+
+```edit```
+
+ensuite rendez vous dans 
+
+```Computer Configuration --> Windows Settings --> Security Settings --> Password Policy```
+
+<img width="748" height="544" alt="image" src="https://github.com/user-attachments/assets/7e1cf1c9-0fb1-4b5b-9d9e-a01df7b7ad26" />
+
+vous appliquer les différent règle qui doivent s'appliquer au mot de passe (longueur minimum, longueur max, etc ...)
+
+à noter que l'age du mot de passe corresond a une période pendant laquelle le mot de passe reste valide (age min combien de temps attendre avant de changer le mdp et age max le temps maximum pour laquel il reste valable)
+
+
+entrez en cmd puis entrez la commande 
+
+```gpupdate /force```
+
+<img width="497" height="287" alt="image" src="https://github.com/user-attachments/assets/988017ad-729d-4973-a69d-d538dac07299" />
+
+sur la machine client par exemple (client-1601) entrez la commande 
+
+```gpresult -r```
+
+vous devriez voir le nom de votre gpo (note vous devez surement scroller pour le voir donc si vous voyez N/A ne vous inquiétez pas c'est surement plus haut dans une autre section Applied Group Policy Object) 
+
+<img width="714" height="436" alt="image" src="https://github.com/user-attachments/assets/e5561106-b129-48e8-a49e-9fda36bf3b1d" />
