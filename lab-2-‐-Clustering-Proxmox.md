@@ -119,3 +119,14 @@ Avant d'entamer toute migration, vous devez vous assurer que toutes les ressourc
 
 Migration à chaud (VM allumée) : ce mode offre une flexibilité maximale. Vous pouvez migrer une VM entre différents types de stockage et systèmes de fichiers pendant que la machine est en cours d’exécution.
 Migration hors ligne (machine virtuelle éteinte) : ce mode est plus restrictif en matière de stockage. En règle générale, il est impossible de migrer une machine virtuelle entre des systèmes de fichiers de types différents (par exemple, ZFS vers LVM) si la machine est hors tension ; les systèmes de stockage doivent être compatibles pour que la migration réussisse.
+
+San
+iSCSI est un protocole qui connecte des serveurs à des ressources de stockage via un réseau TCP/IP, offrant un accès bloc de bas niveau aux disques distants.
+Il permet à plusieurs hyperviseurs de traiter un numéro d'unité logique (LUN) en réseau comme s'il s'agissait d'un disque physique connecté localement.
+Cet accès partagé est le fondement de notre cluster, permettant aux machines virtuelles de se déplacer entre les hôtes physiques sans déplacer leurs données.
+
+LVM gère les partitions de stockage et crée des disques virtuels pour nos machines.
+C'est comme NTFS, FAT32 ou ext4... (c'est un système de fichiers = FS)
+
+En superposant LVM à notre connexion iSCSI et en la marquant comme « partagée », les deux nœuds Proxmox peuvent gérer simultanément le même volume de stockage.
+Utilisez le disque iSCSI comme stockage de base :
