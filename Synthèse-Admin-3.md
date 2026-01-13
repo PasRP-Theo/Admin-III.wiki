@@ -346,3 +346,37 @@ sur la machine client par exemple (client-1601) entrez la commande
 vous devriez voir le nom de votre gpo (note vous devez surement scroller pour le voir donc si vous voyez N/A ne vous inquiétez pas c'est surement plus haut dans une autre section Applied Group Policy Object) 
 
 <img width="714" height="436" alt="image" src="https://github.com/user-attachments/assets/e5561106-b129-48e8-a49e-9fda36bf3b1d" />
+
+
+***
+
+
+Q2 ```comment migrer le FSMO PDC```
+
+pour répondre à cette question rendez vous dans l'une des deux machines windows server (dc-1601) ou (client-1601) peut importe (dans mon cas je me rend sur dc-1601)
+
+une fois que vous vous êtes log rendez vous sur le cmd, puis entrez la commande 
+
+```netdom query fsmo```
+
+et vous aurez une résultat comme ca qui va apparaitre
+
+<img width="429" height="150" alt="image" src="https://github.com/user-attachments/assets/38d6623a-54bc-49ee-aa1f-57ec156c26eb" />
+
+vous verrez PDC et vous verrez lequel des vm possède le role fsmo PDC ici dans notre cas on vois que DC-1601 le possède 
+
+si par exemple je souhaite le migrer vers CLIENT-1601 on se rend sur le client 1601 (la machine qui va se voir attribuer le role)
+
+je peux tapper netdom query fsmo et je verrai la même chose car on a pas encore migrer à mon controlleur de domain (client-1601)
+
+ce que vous faite c'est dans la barre de menu en bas écrivez "Active directory Users and Computer" puis sur la page faite un clique droit sur le domaine "stu1601.lab" puis cliquer sur opération master
+
+<img width="720" height="507" alt="image" src="https://github.com/user-attachments/assets/9ca94677-b349-423b-aeab-feabd4fdd686" />
+
+rendez vous sur l'onglet PDC puis cliquez sur change 
+
+<img width="373" height="434" alt="image" src="https://github.com/user-attachments/assets/da721e0b-c61b-483f-a7ba-70689bf05ba4" />
+
+si vous retaper netdom query fsmo sur le terminal vous verrez que ca a changé et que ca a bien migrer ! 
+
+<img width="425" height="146" alt="image" src="https://github.com/user-attachments/assets/7995b13f-80ce-4e2d-90f8-20e6d78319ec" />
