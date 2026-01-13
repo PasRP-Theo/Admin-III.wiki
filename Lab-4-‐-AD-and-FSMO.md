@@ -446,3 +446,26 @@ Inter-domain references not updated in a multi-domain forest.
 - Document and regularly test FSMO transfer procedures.
 
 - Perform regular backups of domain controllers.
+
+Migrer RID PDC
+<img width="386" height="631" alt="image" src="https://github.com/user-attachments/assets/effdfcc4-e94e-475b-a793-92aacddf2eb6" />
+<img width="382" height="430" alt="image" src="https://github.com/user-attachments/assets/43c62677-53f0-42b5-8a50-ef7395d2f41c" />
+<img width="361" height="407" alt="image" src="https://github.com/user-attachments/assets/ed2955e0-42e4-430f-b827-ee69e5b61c8a" />
+
+Le transfert n'est possible que si les deux serveurs sont en ligne. Si le serveur principal est hors service, utilisez la ntdsutilcommande pour prendre le contrôle du rôle.
+
+L'objectif de l'émulateur PDC est :
+
+Source de temps : Elle sert de serveur de référence officiel pour la synchronisation de l'heure sur l'ensemble du domaine.
+
+Gestion des mots de passe : Elle traite les changements de mots de passe en priorité afin d'éviter les conflits et de garantir le bon fonctionnement des connexions immédiates sur différents contrôleurs.
+
+Verrouillage de compte : Il centralise les tentatives de connexion infructueuses afin d'appliquer de manière cohérente les politiques de verrouillage de compte (anti-force brute).
+
+Si le PDC est hors service, les choses suivantes peuvent se produire :
+
+Dérive horaire : À long terme, les horloges des clients se désynchronisent. Si ce décalage dépasse 5 minutes, l’authentification Kerberos échouera.
+
+Problèmes d'authentification : Si un utilisateur met à jour son mot de passe sur un contrôleur de domaine (DC) et tente de se connecter à l'aide d'un autre, il peut y avoir un délai ou un refus de connexion car le PDC n'est pas disponible pour valider immédiatement la modification.
+
+Incohérence de verrouillage : Un compte peut être correctement verrouillé sur un contrôleur de domaine, mais rester accessible sur un autre en raison de l’absence d’une autorité centrale pour les tentatives infructueuses.
