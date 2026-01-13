@@ -433,3 +433,9 @@ pour hyperviseur 1 on va dans datacenter -> cluster -> copy join information
 Pour hyperviseur 2 on va dans datacaenter -> cluster -> join cluster -> coller 
 
 le nœud qui rejoint le cluster doit être sans VM ni configuration importante, afin d’éviter des conflits (identifiants VMID, stockage, réseau) lors de l’intégration au cluster.
+
+
+Q6 ```Ajouter une san```
+
+Il faut ajouter ISCSI avec portail qui indique l'ip de la SAN dans notre cas ```10.250.0.204```
+
