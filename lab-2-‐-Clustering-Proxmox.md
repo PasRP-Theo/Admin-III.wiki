@@ -112,3 +112,10 @@ The pfSense firewall ensures segmentation and enforcement of security policies. 
 Pour valider notre cluster Proxmox avec SAN, nous avons vérifié la connectivité réseau entre les hyperviseurs, puis nous avons migré une VM d’un hyperviseur à l’autre vers le stockage partagé LVM (vmdata). La VM a continué à fonctionner normalement, ce qui confirme que le cluster, le SAN et les Linux bridges sont correctement configurés et que la migration live est opérationnelle.
 
 <img alt="image" src="https://github.com/user-attachments/assets/9bed8e3d-a37a-476f-a6be-3ac49e5f8cb9" />
+
+
+Migrer VM
+Avant d'entamer toute migration, vous devez vous assurer que toutes les ressources locales, telles que les ISO montées (lecteurs CD/DVD) ou le transfert matériel local, sont détachées de la VM.
+
+Migration à chaud (VM allumée) : ce mode offre une flexibilité maximale. Vous pouvez migrer une VM entre différents types de stockage et systèmes de fichiers pendant que la machine est en cours d’exécution.
+Migration hors ligne (machine virtuelle éteinte) : ce mode est plus restrictif en matière de stockage. En règle générale, il est impossible de migrer une machine virtuelle entre des systèmes de fichiers de types différents (par exemple, ZFS vers LVM) si la machine est hors tension ; les systèmes de stockage doivent être compatibles pour que la migration réussisse.
