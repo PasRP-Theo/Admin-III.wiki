@@ -230,5 +230,38 @@ gpresult -r
 <img width="748" height="544" alt="image4" src="https://github.com/user-attachments/assets/28aa81a7-32a7-4c65-9e8f-e860e34da516" />
 
 
+
+## pdc
+
+pour répondre à cette question (image 1) rendez vous dans l'une des deux machines windows server (dc-1601) ou (client-1601) peut importe (dans mon cas je me rend sur dc-1601)
+
+une fois que vous vous êtes log rendez vous sur le cmd, puis entrez la commande 
+query fsmo
+
+
+et vous aurez une résultat comme ca qui va apparaitre (voir image 2)
+
+vous verrez PDC et vous verrez lequel des vm possède le role fsmo PDC ici dans notre cas on vois que DC-1601 le possède 
+
+
+si par exemple je souhaite le migrer vers CLIENT-1601 on se rend sur le client 1601 (la machine qui va se voir attriibué le role)
+
+
+je peux tapper netdom query fsmo et je verrai la même chose car on a pas encore migrer à mon controlleur de domain (client-1601)
+
+ce que vous faite c'est dans la barre de menu en bas écrivez "Active directory Users and Computer" puis sur la page faite un clique droit sur le domaine "stu1601.lab" puis cliquer sur opération master
+
+rendez vous sur PDC puis cliquez sur change 
+
+si vous retaper netdom query fsmo sur le terminal vous verrez que ca a changé et que ca a bien migrer !
+
+<img width="429" height="150" alt="image" src="https://github.com/user-attachments/assets/726f15b6-25bc-4343-9cdb-2b720b1700f8" />
+
+<img width="720" height="507" alt="image" src="https://github.com/user-attachments/assets/8b7264af-7fc9-4cb7-8835-672c87969870" />
+
+<img width="373" height="434" alt="image" src="https://github.com/user-attachments/assets/dcb07099-0882-4af6-9e64-43e3a4d88aa3" />
+
+<img width="425" height="146" alt="image" src="https://github.com/user-attachments/assets/e6f713e7-7233-4c36-b065-c077755cd9a3" />
+
 Ce texte reformulé, corrigé et structuré peut être utilisé directement dans un wiki technique ou une documentation d'administration réseau.
 
