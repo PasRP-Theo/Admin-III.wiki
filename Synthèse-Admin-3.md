@@ -198,6 +198,8 @@ Lorsqu’un utilisateur change son mot de passe sur un contrôleur de domaine, c
 
 Ensuite, les autres DC récupèrent également ce changement, mais via la réplication Active Directory normale (donc pas forcément instantanée).
 
+---
+
 ### C’est quoi le RID Master ?
 
 Dans **Active Directory**, chaque objet (utilisateur, groupe, ordinateur…) reçoit un identifiant unique appelé **SID** (*Security Identifier*).
@@ -213,8 +215,6 @@ Un **SID** est composé de deux parties :
 - Utilisateur : `S-1-5-21-AAAA-BBBB-CCCC-1105`
 
 👉 Ici, **1105 = RID**
-
----
 
 #### Rôle du RID Master
 
