@@ -90,6 +90,16 @@ Il représente l’espace total disponible à partir duquel on va créer des vol
 C’est l’équivalent d’une partition logique, créée à l’intérieur du VG.
 Un LV peut ensuite être formaté (ext4, xfs, etc.) et monté comme une partition classique.
 
+## ZFS
+
+ZFS permet de fournir à la fois du stockage fichiers (file storage) et du stockage en mode bloc (block storage).
+
+Le ***file storage*** est assuré grâce aux ***datasets***, qui sont des systèmes de fichiers ZFS montables (comme /home, /data, etc.).
+
+Le ***block storage*** est assuré grâce aux ***zvols***, qui sont des volumes en mode bloc (semblables à des disques virtuels),  utilisés par exemple pour les VM ou iSCSI.
+
+Ces deux types de stockage sont créés à l’intérieur d’un zpool, qui regroupe un ou plusieurs disques physiques et constitue le pool de stockage principal.
+
 ---
 
 # Aide-Mémoire : Administration Système & Réseaux
