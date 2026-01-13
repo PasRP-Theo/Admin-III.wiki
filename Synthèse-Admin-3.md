@@ -198,6 +198,39 @@ Lorsqu’un utilisateur change son mot de passe sur un contrôleur de domaine, c
 
 Ensuite, les autres DC récupèrent également ce changement, mais via la réplication Active Directory normale (donc pas forcément instantanée).
 
+### C’est quoi le RID Master ?
+
+Dans **Active Directory**, chaque objet (utilisateur, groupe, ordinateur…) reçoit un identifiant unique appelé **SID** (*Security Identifier*).
+
+Un **SID** est composé de deux parties :
+
+- **Domain SID** : identifie le domaine
+- **RID (Relative ID)** : numéro unique attribué à chaque objet du domaine
+
+✅ **Exemple :**
+
+- Domaine : `S-1-5-21-AAAA-BBBB-CCCC`
+- Utilisateur : `S-1-5-21-AAAA-BBBB-CCCC-1105`
+
+👉 Ici, **1105 = RID**
+
+---
+
+#### Rôle du RID Master
+
+Dans un domaine, il peut y avoir **plusieurs contrôleurs de domaine (DC)** qui créent des comptes en même temps.  
+Il faut donc éviter que deux DC créent un objet avec le **même RID**.
+
+✅ Le **RID Master** permet d’assurer l’unicité des RID :
+
+#### 🔹 Distribution des “blocs de RID” aux DC
+
+- Le **RID Master** attribue à chaque DC un **bloc (pool) de RID** (ex : `1000–1999`)
+- Chaque DC utilise ensuite les RID de ce bloc pour créer des nouveaux objets
+- Lorsqu’un DC n’a plus de RID disponibles, il demande un **nouveau bloc** au RID Master
+
+➡️ **Résultat :** les objets créés dans le domaine ont des **SID uniques**, sans risque de doublon.
+
 ---
 
 ## 5. Procédures Critiques & Surveillance
