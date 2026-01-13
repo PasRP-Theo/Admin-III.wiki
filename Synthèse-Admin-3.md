@@ -381,5 +381,12 @@ si vous retaper netdom query fsmo sur le terminal vous verrez que ca a changé e
 
 ***
 
-Q3. ```ajouter un controlleur de domain (DC) dans active directory
+Q3. ```ajouter un controlleur de domain (DC) dans active director
 
+Pour ajouter un controlleur de domain dans active directory, on doit ajouter une ip statique dessus pour que le serveur ne change pas d'ip et recoit un en dhcp ?
+
+On configure une adresse IP statique sur un contrôleur de domaine afin qu’il conserve toujours la même adresse, car AD/DNS/Kerberos ont besoin d’une IP stable. Un DC ne doit pas recevoir une IP dynamique via DHCP.
+
+***
+
+Q4. ``` COmment créer une vlan ```
