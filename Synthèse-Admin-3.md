@@ -74,6 +74,22 @@ Un linux bridge est un logiciel intégré au noyau Linux, qui simule le fonction
 
 LVM est un système de gestion du stockage sous Linux, qui permet de regrouper plusieurs disques physiques (Physical Volumes, PV) au sein d’un groupe de volumes (Volume Group). Ce mécanisme rend le stockage flexible et modulable pour répondre aux besoins des serveurs ou VM.
 
+Il dispose de 3 couche :
+
+### physical volume (PV)
+
+c'est la couche "matériel", Un PV correspond à un disque ou une partition initialisée pour être utilisée par LVM.
+
+### Volume Group (VG)
+
+C’est un pool de stockage, construit à partir d’un ou plusieurs PV.
+Il représente l’espace total disponible à partir duquel on va créer des volumes.
+
+### Logical Volume (LV)
+
+C’est l’équivalent d’une partition logique, créée à l’intérieur du VG.
+Un LV peut ensuite être formaté (ext4, xfs, etc.) et monté comme une partition classique.
+
 ---
 
 # Aide-Mémoire : Administration Système & Réseaux
