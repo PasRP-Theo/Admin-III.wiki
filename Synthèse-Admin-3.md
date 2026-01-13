@@ -390,3 +390,13 @@ On configure une adresse IP statique sur un contrôleur de domaine afin qu’il 
 ***
 
 Q4. ``` COmment créer une vlan ```
+
+Q5. ``` Ajouter un node dans un cluster ```
+
+on créer le cluster sur l'hyperviseur  1
+donc si j'ai bien compris pour qu'un hyperviseur 2 rejoin le cluster 
+
+pour hyperviseur 1 on va dans datacenter -> cluster -> copy join information
+Pour hyperviseur 2 on va dans datacaenter -> cluster -> join cluster -> coller 
+
+le nœud qui rejoint le cluster doit être sans VM ni configuration importante, afin d’éviter des conflits (identifiants VMID, stockage, réseau) lors de l’intégration au cluster.
