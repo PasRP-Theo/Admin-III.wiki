@@ -454,9 +454,3 @@ puis il faut ajouter LVM
 Le SAN est maintenant intégré : Proxmox peut stocker les disques des VM sur ce stockage partagé, ce qui permet notamment la migration et la haute disponibilité dans un cluster.
 
 Pour rappel iscsi est un protocol qui permet a une san de présenter un volume, qui sera une LUN que le serveur percevra comme un disque, l'initator dans notre cas est ... et le target est le volume
-
-
-
-***
-
-[https://github.com/NicoHoed/Admin-III/wiki/Lab-1-‐-Proxmox-installation-and-configuration](https://github.com/NicoHoed/Admin-III/wiki/Lab-1-%E2%80%90-Proxmox-installation-and-configuration)
