@@ -448,9 +448,6 @@ Inter-domain references not updated in a multi-domain forest.
 - Perform regular backups of domain controllers.
 
 Migrer RID PDC
-<img width="386" height="631" alt="image" src="https://github.com/user-attachments/assets/effdfcc4-e94e-475b-a793-92aacddf2eb6" />
-<img width="382" height="430" alt="image" src="https://github.com/user-attachments/assets/43c62677-53f0-42b5-8a50-ef7395d2f41c" />
-<img width="361" height="407" alt="image" src="https://github.com/user-attachments/assets/ed2955e0-42e4-430f-b827-ee69e5b61c8a" />
 
 Le transfert n'est possible que si les deux serveurs sont en ligne. Si le serveur principal est hors service, utilisez la ntdsutilcommande pour prendre le contrôle du rôle.
 
