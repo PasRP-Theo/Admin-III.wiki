@@ -10,7 +10,7 @@ using ai for markdown formatting
 ---
 
 ## 1. Introduction
-
+ 
 This first lab consists of discovering and installing **Proxmox VE**, an open-source hypervisor based on **KVM** and **Debian**, allowing the management of virtual machines and virtual networks.  
 This practical exercise serves as the foundation for gradually building a complete infrastructure including a **pfSense firewall**, two **hypervisors interconnected via SAN**, and several virtual machines (domain controller, Windows client, etc.).
 
